@@ -83,3 +83,7 @@ Tudo aqui foi consolidado a partir do repositório **SistemaKA** (out/2026):
 
 **Manutenção:** se um layout mudar no Estúdio (SistemaKA), atualize aqui
 também, para este repositório continuar sendo a fonte de verdade.
+
+**Novo chat?** Veja [`COMO_CONTINUAR.md`](COMO_CONTINUAR.md) com os prompts
+prontos para retomar o vídeo de retrospectiva e os logos dos nucleados
+(material de mídia no SistemaKA, branch `claude/conecta-repository-7h00xx`).
