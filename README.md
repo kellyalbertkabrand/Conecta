@@ -23,6 +23,8 @@ Projeto de marca: **KA | Inteligência para Marcas** (Kelly Albert).
 | Cores/gradientes prontos para código (CSS/JSON) | [`tokens/`](tokens/) |
 | Código dos 10 cards do Estúdio | [`codigo-estudio/`](codigo-estudio/) |
 | Guia de Negócios (site com os nucleados) | [`guia-de-negocios/`](guia-de-negocios/README.md) |
+| Foto, logo e dados de cada nucleado | [`assets/nucleados/`](assets/nucleados/README.md) |
+| Biblioteca de mídia (logos, fotos, vídeos, PDFs, campanha 2027) | [`midia/`](midia/README.md) |
 | Instruções para a IA em um chat novo | [`CLAUDE.md`](CLAUDE.md) |
 
 ## Links oficiais

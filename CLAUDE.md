@@ -48,7 +48,13 @@ como fonte de verdade antes de criar ou revisar qualquer coisa do Conecta.
   está espelhado em `codigo-estudio/` (o original fica no repo SistemaKA,
   branch `estudiodemarca`, pasta `estudio-marca-ka/`).
 - Guia de Negócios: `guia-de-negocios/index.html` (publicado em
-  https://guiaconecta.netlify.app).
+  https://guiaconecta.netlify.app). O deploy do Netlify ainda sai do repo
+  SistemaKA (branch `claude/conecta-repository-7h00xx`, pasta `conecta/`): ao
+  alterar o guia lá, copie a versão nova para `guia-de-negocios/` aqui.
+- Foto, logo e dados de cada nucleado: `assets/nucleados/` (fotos, logos e
+  `nucleados.csv`). Ao trocar foto, logo ou descrição no guia, atualize aqui.
+- Biblioteca de mídia (logos dos nucleados, fotos de eventos, vídeos, PDFs,
+  campanha 2027): `midia/`.
 
 ## Ao alterar algo
 
