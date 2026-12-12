@@ -92,6 +92,7 @@ Uso: `"tema": "<nome>"` no `dados.json` ou
 | Gabriela | claro (também gerado em padrao e petroleo) |
 | Eveline | teal + destaque `vivo` (também gerado em esmeralda e ardosia) |
 | Grazi | padrao |
+| Melissa | claro |
 
 ### Destaque nos cards escuros (opcional)
 
