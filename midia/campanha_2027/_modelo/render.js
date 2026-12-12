@@ -143,6 +143,38 @@ const TEMAS = {
   background:
     radial-gradient(circle at 50% 100%, rgba(28,158,140,.22) 0%, rgba(28,158,140,0) 55%),
     linear-gradient(180deg,#EDF1F7 0%,#DBE4EC 100%)}`,
+  // "teal": cards escuros inteiros em teal #1C9E8C (paleta estendida), brilho turquesa-vivo #2FE0D2;
+  // texto branco, destaque em marinho-profundo #16294A; claros em quase-branco #EDF1F7.
+  teal: `
+.navy{--kw:#16294A;color:#FFFFFF;
+  background:
+    radial-gradient(circle at 80% 4%, rgba(47,224,210,.55) 0%, rgba(47,224,210,0) 55%),
+    radial-gradient(circle at 10% 100%, rgba(22,41,74,.35) 0%, rgba(22,41,74,0) 60%),
+    #1C9E8C}
+.navy .tag{color:#FFFFFF}
+.navy .papel{color:#16294A}
+.navy .arraste{color:#EDF1F7}
+.navy .elipse path{stroke:#FFFFFF}
+.navy .foto{border-color:#FFFFFF}
+.claro{--kw:#1C9E8C;color:#16294A;
+  background:
+    radial-gradient(circle at 85% 6%, rgba(28,158,140,.16) 0%, rgba(28,158,140,0) 50%),
+    #EDF1F7}`,
+  // "ardosia": cards escuros em ardósia #52627E > aço #73839E (cinza-azulado), destaques turquesa-vivo #2FE0D2;
+  // claros em gelo #DBE4EC com texto navy e destaque teal #1C9E8C.
+  ardosia: `
+.navy{--kw:#2FE0D2;color:#FFFFFF;
+  background:
+    radial-gradient(circle at 80% 6%, rgba(47,224,210,.28) 0%, rgba(47,224,210,0) 50%),
+    linear-gradient(180deg,#73839E 0%,#52627E 100%)}
+.navy .tag,.navy .papel{color:#2FE0D2}
+.navy .arraste{color:#EDF1F7}
+.navy .elipse path{stroke:#2FE0D2}
+.navy .foto{border-color:#2FE0D2}
+.claro{--kw:#1C9E8C;color:#1B2A4A;
+  background:
+    radial-gradient(circle at 85% 6%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 50%),
+    #DBE4EC}`,
 };
 
 function pagina(fonte, classe, corpo, tema = 'padrao') {

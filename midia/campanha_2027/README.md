@@ -79,6 +79,8 @@ hex fora dos tokens; brilhos usam as próprias cores da paleta com transparênci
 | `petroleo` | `#0A1222 > #0F1B33 > #16294A`, brilho teal `#1C9E8C` embaixo à esquerda | quase-branco `#EDF1F7 > ` gelo `#DBE4EC` | teal `#1C9E8C` |
 | `claro` | (perguntas) warm `#FAF9F7`, texto navy | quase-branco `#EDF1F7 > ` gelo `#DBE4EC` | teal `#1C9E8C` |
 | `esmeralda` | teal `#1C9E8C > ` marinho-profundo `#16294A > #0F1B33`, destaques turquesa-vivo `#2FE0D2`, tag branca | quase-branco `#EDF1F7 > ` gelo `#DBE4EC` | teal `#1C9E8C` |
+| `teal` | teal `#1C9E8C` inteiro, brilho turquesa-vivo `#2FE0D2`, texto branco, destaque marinho-profundo `#16294A`, elipse e anel da foto brancos | quase-branco `#EDF1F7` | teal `#1C9E8C` |
+| `ardosia` | aço `#73839E > ` ardósia `#52627E`, destaques turquesa-vivo `#2FE0D2` (contraste mais fraco) | gelo `#DBE4EC` | teal `#1C9E8C` |
 
 Uso: `"tema": "<nome>"` no `dados.json` ou
 `node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta> <tema>`
@@ -88,4 +90,4 @@ Uso: `"tema": "<nome>"` no `dados.json` ou
 | --- | --- |
 | Fefa | padrao |
 | Gabriela | claro (também gerado em padrao e petroleo) |
-| Eveline | esmeralda |
+| Eveline | teal (também gerado em esmeralda e ardosia) |
