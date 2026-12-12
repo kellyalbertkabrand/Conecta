@@ -108,3 +108,10 @@ tabela acima para saber qual é o próximo.
 
 Respostas curtas: o gerador aumenta a fonte automaticamente (até 66px) para o
 card não ficar vazio; respostas longas reduzem até 36px.
+
+### Pontuação e aspas (regra da série e da marca)
+
+Ponto, vírgula, dois-pontos, ponto de interrogação, exclamação e aspas
+**sempre na cor do texto**, nunca na cor do destaque. Ex.: em "*2027*?" só o
+ano fica turquesa. As aspas decorativas dos cards de resposta também ficam na
+cor do texto. O gerador faz isso sozinho, mesmo se o `*` envolver a pontuação.

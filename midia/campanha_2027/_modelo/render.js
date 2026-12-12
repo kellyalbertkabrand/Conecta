@@ -38,7 +38,15 @@ const PADRAO = {
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, '<b class="kw">$1</b>');
+// Destaque: *trecho*. Pontuação e aspas (. , ; : ! ? … " “ ” ') nunca ficam na cor
+// do destaque: são empurradas para fora do <b> e ficam na cor do texto.
+const PONT = '.,;:!?…"“”\'';
+const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, (_, t) => {
+  let ini = '', fim = '';
+  while (t && PONT.includes(t[0])) { ini += t[0]; t = t.slice(1); }
+  while (t && PONT.includes(t[t.length - 1])) { fim = t[t.length - 1] + fim; t = t.slice(0, -1); }
+  return `${ini}<b class="kw">${t}</b>${fim}`;
+});
 
 function dataUri(file) {
   const ext = path.extname(file).slice(1).toLowerCase();
@@ -87,7 +95,7 @@ body{font-family:Sora,sans-serif;-webkit-font-smoothing:antialiased;position:rel
 .arraste{position:absolute;left:0;right:0;text-align:center;font-weight:500;font-size:26px;color:#8395A7}
 .arraste svg{vertical-align:middle;margin-left:14px}
 .resposta{position:absolute;left:86px;right:108px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:110px}
-.aspas{font-weight:800;font-size:96px;line-height:.6;color:var(--kw);height:46px;margin-bottom:38px;letter-spacing:-.06em}
+.aspas{font-weight:800;font-size:96px;line-height:.6;color:inherit;height:46px;margin-bottom:38px;letter-spacing:-.06em}
 .resposta p{font-weight:600;font-size:44px;line-height:1.39;letter-spacing:-.012em}
 .resposta p + p{margin-top:28px}
 .frase{text-wrap:balance;position:absolute;left:115px;right:115px;text-align:center;font-weight:800;font-size:60px;line-height:1.34;letter-spacing:-.015em}

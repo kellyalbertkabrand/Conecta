@@ -20,6 +20,9 @@ como fonte de verdade antes de criar ou revisar qualquer coisa do Conecta.
   destaque turquesa já entregue).
 - Fonte **Sora** apenas. Título em peso leve (200 a 300). A palavra-chave fica em
   **negrito turquesa**. **Nunca itálico.**
+- **Pontuação e aspas sempre na cor do texto**, nunca na cor do destaque
+  (ex.: em "2027?" o "?" fica na cor do texto; o mesmo para ponto, vírgula,
+  dois-pontos e aspas, inclusive as aspas decorativas).
 - Tag de categoria: MAIÚSCULAS, turquesa, letras espaçadas, sem emoji.
 - Logo: **nunca redesenhar nem recriar em SVG**. Use os PNGs de `assets/logo/`
   (fundo escuro: branco ou turquesa; fundo claro: navy).

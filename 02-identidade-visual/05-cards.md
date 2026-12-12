@@ -87,3 +87,7 @@ automática), nome, subtítulo, **estrelas** e o **depoimento real**. Navy ou Wa
 Estúdio → cliente **Conecta** → escolher o card (peça única) ou **Montar
 carrossel** (até 10 slides, misturando os templates acima). Rota pública da
 marca: **`/ver/conecta`**.
+
+## Pontuação e aspas
+Pontuação e aspas ficam **sempre na cor do texto**, nunca na cor do destaque
+(ex.: "2027?" com só "2027" em turquesa).
