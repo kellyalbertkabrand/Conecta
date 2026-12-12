@@ -2,7 +2,7 @@
 // Gera os 8 cards (1080x1350) de um nucleado a partir de dados.json.
 //
 // Uso:  node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta> [tema]
-//       tema: padrao (default), petroleo ou claro; também pode ir em dados.json ("tema").
+//       tema: padrao (default), petroleo, claro ou esmeralda; também pode ir em dados.json ("tema").
 // Saída: <pasta>/cards/card01.png ... card08.png
 //
 // Sequência (alterna navy / claro, nunca 2 navy seguidos):
@@ -127,6 +127,21 @@ const TEMAS = {
   background:
     radial-gradient(circle at 10% 94%, rgba(0,206,201,.12) 0%, rgba(0,206,201,0) 48%),
     linear-gradient(180deg,#EDF1F7 0%,#E3EAF1 100%)}`,
+  // "esmeralda": verde-azulado profundo (teal #1C9E8C da paleta estendida) + claro menta.
+  esmeralda: `
+.navy{--kw:#2FE0D2;color:#F3FBFA;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(47,224,210,.30) 0%, rgba(28,158,140,.14) 32%, rgba(28,158,140,0) 66%),
+    linear-gradient(180deg,#0A3A3A 0%,#08302F 50%,#062524 100%)}
+.navy .tag,.navy .papel{color:#2FE0D2}
+.navy .arraste{color:#8FBDB7}
+.navy .elipse path{stroke:#2FE0D2}
+.navy .foto{border-color:#2FE0D2}
+.claro{--kw:#137A6E;color:#0B302E;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(28,158,140,.16) 0%, rgba(28,158,140,0) 55%),
+    linear-gradient(180deg,#F1F8F6 0%,#E4F1EE 100%)}
+.claro .aspas,.claro .convite2{color:#137A6E}`,
 };
 
 function pagina(fonte, classe, corpo, tema = 'padrao') {
@@ -168,7 +183,7 @@ function cardFinal(d) {
 function cardConvite(d) {
   return `<div class="convite" id="convite">${rich(d.cta)}</div>
     <div class="convite2" id="convite2">${esc(d.cta2)}</div>
-    <div id="seta" style="position:absolute;left:531px">${setaBaixo.replace(/#00CEC9/g, d.tema === 'petroleo' ? '#1C7F86' : '#0B8C80')}</div>`;
+    <div id="seta" style="position:absolute;left:531px">${setaBaixo.replace(/#00CEC9/g, ({ petroleo: '#1C7F86', esmeralda: '#137A6E' })[d.tema] || '#0B8C80')}</div>`;
 }
 
 // Ajustes que dependem da medida real do texto (elipse e posições).

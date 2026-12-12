@@ -80,3 +80,14 @@ Usar `"tema": "petroleo"` no `dados.json` ou
 Tema `claro`: todos os cards em fundo claro, perguntas em warm `#FAF9F7` e
 respostas em gelo `#EDF1F7` (alternância mantida), texto navy e destaques em
 turquesa escuro `#0B8C80`. Sai em `cards-claro/`.
+
+Tema `esmeralda` (Eveline): verde-azulado profundo a partir do teal `#1C9E8C`
+da paleta estendida, brilho no topo central e destaques em turquesa vivo
+`#2FE0D2`; cards claros em menta `#F1F8F6` com destaques `#137A6E`. Sai em
+`cards-esmeralda/`.
+
+| Nucleado | Tema |
+| --- | --- |
+| Fefa | padrao |
+| Gabriela | claro (também gerado em padrao e petroleo) |
+| Eveline | esmeralda |
