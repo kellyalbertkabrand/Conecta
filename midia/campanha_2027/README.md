@@ -51,3 +51,19 @@ travessão na legenda.
 
 Os `slide01` a `slide14.png` e o `gerador_fefa.py` da Fefa são a versão
 anterior (14 slides), mantidos como histórico.
+
+### Padrão da legenda (vale para todos os carrosséis da série)
+
+1. Abre com `Conecta 2027 | Visão de Quem Empreende`.
+2. Apresenta o nucleado **marcando o @** (enquanto não houver o perfil
+   confirmado, usar um provisório, ex.: `@fefa`, e trocar antes de publicar),
+   seguido do nome completo e do que faz.
+3. Resume a visão para 2027 e as ações a partir de janeiro, fiel às respostas.
+4. Liga a visão ao que move o Conecta (sem afirmar resultados não comprovados).
+5. Fecha com: `E você, como está preparando a sua empresa para 2027? Conte aqui nos comentários.`
+6. Assinatura: `Pessoas que fortalecem pessoas. Negócios que crescem juntos.`
+7. **Hashtags: sempre 5.** As 3 fixas, nesta ordem: `#acigra #conecta #gravatai`,
+   mais 2 ligadas ao tema de empreendedorismo do conteúdo
+   (ex.: `#empreendedorismo #planejamento`).
+
+Sem emoji e sem travessão.
