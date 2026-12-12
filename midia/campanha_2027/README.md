@@ -111,7 +111,8 @@ card não ficar vazio; respostas longas reduzem até 36px.
 
 ### Pontuação e aspas (regra da série e da marca)
 
-Ponto, vírgula, dois-pontos, ponto de interrogação, exclamação e aspas
-**sempre na cor do texto**, nunca na cor do destaque. Ex.: em "*2027*?" só o
-ano fica turquesa. As aspas decorativas dos cards de resposta também ficam na
-cor do texto. O gerador faz isso sozinho, mesmo se o `*` envolver a pontuação.
+Ponto, vírgula, dois-pontos, "?", "!" e aspas **acompanham a cor da palavra a
+que estão colados**. Depois de destaque turquesa, ficam turquesa: "**2027?**"
+inteiro em turquesa, “…**se fortalece por dentro.”** com ponto e aspas em
+turquesa. Depois de texto comum, ficam na cor do texto. O gerador faz isso
+sozinho. As aspas decorativas dos cards de resposta ficam na cor do destaque.

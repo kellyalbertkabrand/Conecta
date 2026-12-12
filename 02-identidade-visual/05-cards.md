@@ -89,5 +89,6 @@ carrossel** (até 10 slides, misturando os templates acima). Rota pública da
 marca: **`/ver/conecta`**.
 
 ## Pontuação e aspas
-Pontuação e aspas ficam **sempre na cor do texto**, nunca na cor do destaque
-(ex.: "2027?" com só "2027" em turquesa).
+Pontuação e aspas **acompanham a cor da palavra a que estão coladas**: depois
+de um destaque turquesa, ficam turquesa (ex.: "2027?" inteiro em turquesa);
+depois de texto comum, ficam na cor do texto.
