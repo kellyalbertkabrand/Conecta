@@ -2,7 +2,7 @@
 // Gera os 8 cards (1080x1350) de um nucleado a partir de dados.json.
 //
 // Uso:  node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta> [tema]
-//       tema: padrao (default) ou petroleo; também pode ir em dados.json ("tema").
+//       tema: padrao (default), petroleo ou claro; também pode ir em dados.json ("tema").
 // Saída: <pasta>/cards/card01.png ... card08.png
 //
 // Sequência (alterna navy / claro, nunca 2 navy seguidos):
@@ -113,6 +113,20 @@ const TEMAS = {
     radial-gradient(circle at 10% 94%, rgba(0,206,201,.12) 0%, rgba(0,206,201,0) 48%),
     linear-gradient(180deg,#EDF1F7 0%,#E3EAF1 100%)}
 .claro .aspas,.claro .convite2{color:#1C7F86}`,
+  // "claro": todos os cards em fundo claro. Perguntas em warm, respostas em gelo
+  // (alternância de fundos mantida); texto navy, destaques em turquesa escuro.
+  claro: `
+.navy{--kw:#0B8C80;color:#16294A;
+  background:
+    radial-gradient(circle at 82% 6%, rgba(0,206,201,.16) 0%, rgba(0,206,201,.05) 30%, rgba(0,206,201,0) 60%),
+    #FAF9F7}
+.navy .tag,.navy .papel{color:#0B8C80}
+.navy .arraste{color:#636E72}
+.navy .elipse path{stroke:#00B8B3}
+.claro{--kw:#0B8C80;color:#16294A;
+  background:
+    radial-gradient(circle at 10% 94%, rgba(0,206,201,.12) 0%, rgba(0,206,201,0) 48%),
+    linear-gradient(180deg,#EDF1F7 0%,#E3EAF1 100%)}`,
 };
 
 function pagina(fonte, classe, corpo, tema = 'padrao') {

@@ -76,3 +76,7 @@ petróleo, brilho no canto inferior esquerdo, cards claros em gelo `#EDF1F7`).
 Usar `"tema": "petroleo"` no `dados.json` ou
 `node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta> petroleo`
 (sai em `cards-petroleo/`).
+
+Tema `claro`: todos os cards em fundo claro, perguntas em warm `#FAF9F7` e
+respostas em gelo `#EDF1F7` (alternância mantida), texto navy e destaques em
+turquesa escuro `#0B8C80`. Sai em `cards-claro/`.
