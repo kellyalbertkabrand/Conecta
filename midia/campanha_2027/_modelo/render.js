@@ -1,7 +1,8 @@
 // Conecta 2027 · Visão de Quem Empreende
 // Gera os 8 cards (1080x1350) de um nucleado a partir de dados.json.
 //
-// Uso:  node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta>
+// Uso:  node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta> [tema]
+//       tema: padrao (default) ou petroleo; também pode ir em dados.json ("tema").
 // Saída: <pasta>/cards/card01.png ... card08.png
 //
 // Sequência (alterna navy / claro, nunca 2 navy seguidos):
@@ -98,8 +99,24 @@ const seta = (w = 36) =>
   `<svg width="${w}" height="16" viewBox="0 0 ${w} 16"><path d="M0 8H${w - 8}" stroke="#00CEC9" stroke-width="3.5"/><path d="M${w - 12} 1.5L${w} 8L${w - 12} 14.5Z" fill="#00CEC9"/></svg>`;
 const setaBaixo = `<svg width="18" height="40" viewBox="0 0 18 40"><path d="M9 0V28" stroke="#00CEC9" stroke-width="3.5"/><path d="M1.5 26L9 40L16.5 26Z" fill="#00CEC9"/></svg>`;
 
-function pagina(fonte, classe, corpo) {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS(fonte)}</style></head><body class="${classe}">${corpo}</body></html>`;
+// Temas de cor (todos dentro da paleta do Conecta) para diferenciar nucleados no feed.
+// "padrao": navy com brilho turquesa no canto superior direito + claro warm.
+// "petroleo": navy puxado para o petróleo, brilho no canto inferior esquerdo + claro gelo.
+const TEMAS = {
+  padrao: '',
+  petroleo: `
+.navy{background:
+    radial-gradient(circle at 12% 96%, rgba(0,206,201,.34) 0%, rgba(28,158,140,.14) 30%, rgba(0,206,201,0) 64%),
+    linear-gradient(200deg,#0A1222 0%,#0D2433 48%,#0F3440 100%)}
+.claro{--kw:#1C7F86;color:#16294A;
+  background:
+    radial-gradient(circle at 10% 94%, rgba(0,206,201,.12) 0%, rgba(0,206,201,0) 48%),
+    linear-gradient(180deg,#EDF1F7 0%,#E3EAF1 100%)}
+.claro .aspas,.claro .convite2{color:#1C7F86}`,
+};
+
+function pagina(fonte, classe, corpo, tema = 'padrao') {
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS(fonte)}${TEMAS[tema] || ''}</style></head><body class="${classe}">${corpo}</body></html>`;
 }
 
 function cardPergunta(d, i, capa) {
@@ -137,7 +154,7 @@ function cardFinal(d) {
 function cardConvite(d) {
   return `<div class="convite" id="convite">${rich(d.cta)}</div>
     <div class="convite2" id="convite2">${esc(d.cta2)}</div>
-    <div id="seta" style="position:absolute;left:531px">${setaBaixo.replace(/#00CEC9/g, '#0B8C80')}</div>`;
+    <div id="seta" style="position:absolute;left:531px">${setaBaixo.replace(/#00CEC9/g, d.tema === 'petroleo' ? '#1C7F86' : '#0B8C80')}</div>`;
 }
 
 // Ajustes que dependem da medida real do texto (elipse e posições).
@@ -195,6 +212,8 @@ async function main() {
   const pasta = path.resolve(process.argv[2] || '.');
   const dados = JSON.parse(fs.readFileSync(path.join(pasta, 'dados.json'), 'utf8'));
   const d = { ...PADRAO, ...dados };
+  if (process.argv[3]) d.tema = process.argv[3];
+  if (d.tema && !(d.tema in TEMAS)) throw new Error('tema inexistente: ' + d.tema + ' (use ' + Object.keys(TEMAS).join(', ') + ')');
   if (!d.nome || !d.foto || !d.respostas || d.respostas.length !== 3 || !d.frase) {
     throw new Error('dados.json precisa de: nome, foto, respostas (3 listas de parágrafos) e frase');
   }
@@ -212,13 +231,13 @@ async function main() {
     ['claro', cardConvite(d)],
   ];
 
-  const out = path.join(pasta, 'cards');
+  const out = path.join(pasta, d.tema && d.tema !== 'padrao' ? `cards-${d.tema}` : 'cards');
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   for (let i = 0; i < cards.length; i++) {
     const [classe, corpo] = cards[i];
-    await page.setContent(pagina(fonte, classe, corpo));
+    await page.setContent(pagina(fonte, classe, corpo, d.tema));
     await page.evaluate(`window.__elipse = ${elipse.toString()}`);
     await ajustar(page);
     const file = path.join(out, `card${String(i + 1).padStart(2, '0')}.png`);

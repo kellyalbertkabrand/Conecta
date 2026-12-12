@@ -67,3 +67,12 @@ anterior (14 slides), mantidos como histórico.
    (ex.: `#empreendedorismo #planejamento`).
 
 Sem emoji e sem travessão.
+
+### Temas de cor
+
+Para diferenciar os nucleados no feed, o gerador aceita um tema (sempre dentro
+da paleta do Conecta): `padrao` (Fefa) ou `petroleo` (navy puxado para o
+petróleo, brilho no canto inferior esquerdo, cards claros em gelo `#EDF1F7`).
+Usar `"tema": "petroleo"` no `dados.json` ou
+`node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta> petroleo`
+(sai em `cards-petroleo/`).
