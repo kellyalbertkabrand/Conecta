@@ -70,21 +70,19 @@ Sem emoji e sem travessão.
 
 ### Temas de cor
 
-Para diferenciar os nucleados no feed, o gerador aceita um tema (sempre dentro
-da paleta do Conecta): `padrao` (Fefa) ou `petroleo` (navy puxado para o
-petróleo, brilho no canto inferior esquerdo, cards claros em gelo `#EDF1F7`).
-Usar `"tema": "petroleo"` no `dados.json` ou
-`node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta> petroleo`
-(sai em `cards-petroleo/`).
+**Regra: só cores da paleta do Conecta** (`tokens/conecta-tokens.css`). Nenhum
+hex fora dos tokens; brilhos usam as próprias cores da paleta com transparência.
 
-Tema `claro`: todos os cards em fundo claro, perguntas em warm `#FAF9F7` e
-respostas em gelo `#EDF1F7` (alternância mantida), texto navy e destaques em
-turquesa escuro `#0B8C80`. Sai em `cards-claro/`.
+| Tema | Cards escuros | Cards claros | Destaque no claro |
+| --- | --- | --- | --- |
+| `padrao` | navy oficial `#0A1222 > #0F1B33 > #1B2A4A`, brilho turquesa `#00CEC9` no alto à direita | warm `#FAF9F7` | teal `#1C9E8C` |
+| `petroleo` | `#0A1222 > #0F1B33 > #16294A`, brilho teal `#1C9E8C` embaixo à esquerda | quase-branco `#EDF1F7 > ` gelo `#DBE4EC` | teal `#1C9E8C` |
+| `claro` | (perguntas) warm `#FAF9F7`, texto navy | quase-branco `#EDF1F7 > ` gelo `#DBE4EC` | teal `#1C9E8C` |
+| `esmeralda` | teal `#1C9E8C > ` marinho-profundo `#16294A > #0F1B33`, destaques turquesa-vivo `#2FE0D2`, tag branca | quase-branco `#EDF1F7 > ` gelo `#DBE4EC` | teal `#1C9E8C` |
 
-Tema `esmeralda` (Eveline): verde-azulado profundo a partir do teal `#1C9E8C`
-da paleta estendida, brilho no topo central e destaques em turquesa vivo
-`#2FE0D2`; cards claros em menta `#F1F8F6` com destaques `#137A6E`. Sai em
-`cards-esmeralda/`.
+Uso: `"tema": "<nome>"` no `dados.json` ou
+`node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta> <tema>`
+(sai em `cards-<tema>/`; o padrão sai em `cards/`).
 
 | Nucleado | Tema |
 | --- | --- |

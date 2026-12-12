@@ -68,16 +68,16 @@ const CSS = (fonte) => `
 html,body{width:1080px;height:1350px;overflow:hidden}
 body{font-family:Sora,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
 .kw{font-weight:inherit;color:var(--kw);font-style:normal}
-.navy{--kw:#00CEC9;color:#F5F8FC;
+.navy{--kw:#00CEC9;color:#FFFFFF;
   background:
-    radial-gradient(circle at 80% 6%, rgba(0,206,201,.36) 0%, rgba(0,206,201,.14) 28%, rgba(0,206,201,0) 62%),
-    linear-gradient(180deg,#09111F 0%,#0F1B33 45%,#121F3D 100%)}
-.claro{--kw:#0B8C80;color:#14213D;
+    radial-gradient(circle at 80% 6%, rgba(0,206,201,.34) 0%, rgba(0,206,201,.13) 28%, rgba(0,206,201,0) 62%),
+    linear-gradient(170deg,#0A1222 0%,#0F1B33 40%,#1B2A4A 100%)}
+.claro{--kw:#1C9E8C;color:#1B2A4A;
   background:
     radial-gradient(circle at 88% 6%, rgba(0,206,201,.10) 0%, rgba(0,206,201,0) 45%),
-    #F8F9F8}
+    #FAF9F7}
 .tag{position:absolute;top:86px;left:0;right:0;text-align:center;color:#00CEC9;font-weight:700;font-size:19px;letter-spacing:.2em}
-.foto{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;border:8px solid #00CEC9;background:#fff center/cover no-repeat}
+.foto{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;border:8px solid #00CEC9;background:#FFFFFF center/cover no-repeat}
 .nome{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:43px;letter-spacing:-.01em}
 .papel{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:26px;color:#00CEC9}
 .bloco{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
@@ -87,12 +87,12 @@ body{font-family:Sora,sans-serif;-webkit-font-smoothing:antialiased;position:rel
 .arraste{position:absolute;left:0;right:0;text-align:center;font-weight:500;font-size:26px;color:#8395A7}
 .arraste svg{vertical-align:middle;margin-left:14px}
 .resposta{position:absolute;left:86px;right:108px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:110px}
-.aspas{font-weight:800;font-size:96px;line-height:.6;color:#0B8C80;height:46px;margin-bottom:38px;letter-spacing:-.06em}
+.aspas{font-weight:800;font-size:96px;line-height:.6;color:var(--kw);height:46px;margin-bottom:38px;letter-spacing:-.06em}
 .resposta p{font-weight:600;font-size:44px;line-height:1.39;letter-spacing:-.012em}
 .resposta p + p{margin-top:28px}
 .frase{text-wrap:balance;position:absolute;left:115px;right:115px;text-align:center;font-weight:800;font-size:60px;line-height:1.34;letter-spacing:-.015em}
 .convite{position:absolute;left:110px;right:110px;text-align:center;font-weight:800;font-size:78px;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
-.convite2{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:36px;color:#0B8C80}
+.convite2{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:36px;color:var(--kw)}
 `;
 
 const seta = (w = 36) =>
@@ -103,45 +103,46 @@ const setaBaixo = `<svg width="18" height="40" viewBox="0 0 18 40"><path d="M9 0
 // "padrao": navy com brilho turquesa no canto superior direito + claro warm.
 // "petroleo": navy puxado para o petróleo, brilho no canto inferior esquerdo + claro gelo.
 const TEMAS = {
+  // Todas as cores vêm de tokens/conecta-tokens.css (paleta oficial + estendida).
+  // "padrao": navy oficial (#0A1222 > #0F1B33 > #1B2A4A), brilho turquesa no alto à direita; claros em warm #FAF9F7.
   padrao: '',
+  // "petroleo": marinho-profundo #16294A com brilho teal #1C9E8C no canto inferior esquerdo; claros em quase-branco #EDF1F7 > gelo #DBE4EC.
   petroleo: `
 .navy{background:
-    radial-gradient(circle at 12% 96%, rgba(0,206,201,.34) 0%, rgba(28,158,140,.14) 30%, rgba(0,206,201,0) 64%),
-    linear-gradient(200deg,#0A1222 0%,#0D2433 48%,#0F3440 100%)}
-.claro{--kw:#1C7F86;color:#16294A;
+    radial-gradient(circle at 12% 96%, rgba(28,158,140,.55) 0%, rgba(28,158,140,.18) 32%, rgba(28,158,140,0) 64%),
+    linear-gradient(200deg,#0A1222 0%,#0F1B33 45%,#16294A 100%)}
+.claro{--kw:#1C9E8C;color:#16294A;
   background:
     radial-gradient(circle at 10% 94%, rgba(0,206,201,.12) 0%, rgba(0,206,201,0) 48%),
-    linear-gradient(180deg,#EDF1F7 0%,#E3EAF1 100%)}
-.claro .aspas,.claro .convite2{color:#1C7F86}`,
-  // "claro": todos os cards em fundo claro. Perguntas em warm, respostas em gelo
-  // (alternância de fundos mantida); texto navy, destaques em turquesa escuro.
+    linear-gradient(180deg,#EDF1F7 0%,#DBE4EC 100%)}`,
+  // "claro": perguntas em warm #FAF9F7, respostas em quase-branco #EDF1F7; texto navy #1B2A4A, destaques teal #1C9E8C.
   claro: `
-.navy{--kw:#0B8C80;color:#16294A;
+.navy{--kw:#1C9E8C;color:#1B2A4A;
   background:
     radial-gradient(circle at 82% 6%, rgba(0,206,201,.16) 0%, rgba(0,206,201,.05) 30%, rgba(0,206,201,0) 60%),
     #FAF9F7}
-.navy .tag,.navy .papel{color:#0B8C80}
+.navy .tag,.navy .papel{color:#1C9E8C}
 .navy .arraste{color:#636E72}
-.navy .elipse path{stroke:#00B8B3}
-.claro{--kw:#0B8C80;color:#16294A;
+.claro{--kw:#1C9E8C;color:#1B2A4A;
   background:
     radial-gradient(circle at 10% 94%, rgba(0,206,201,.12) 0%, rgba(0,206,201,0) 48%),
-    linear-gradient(180deg,#EDF1F7 0%,#E3EAF1 100%)}`,
-  // "esmeralda": verde-azulado profundo (teal #1C9E8C da paleta estendida) + claro menta.
+    linear-gradient(180deg,#EDF1F7 0%,#DBE4EC 100%)}`,
+  // "esmeralda": teal #1C9E8C dominante no alto descendo para marinho-profundo #16294A e #0F1B33;
+  // destaques em turquesa-vivo #2FE0D2; claros em gelo #DBE4EC com texto marinho-profundo.
   esmeralda: `
-.navy{--kw:#2FE0D2;color:#F3FBFA;
+.navy{--kw:#2FE0D2;color:#FFFFFF;
   background:
-    radial-gradient(circle at 50% 0%, rgba(47,224,210,.30) 0%, rgba(28,158,140,.14) 32%, rgba(28,158,140,0) 66%),
-    linear-gradient(180deg,#0A3A3A 0%,#08302F 50%,#062524 100%)}
-.navy .tag,.navy .papel{color:#2FE0D2}
-.navy .arraste{color:#8FBDB7}
+    radial-gradient(circle at 50% -10%, rgba(47,224,210,.35) 0%, rgba(47,224,210,0) 45%),
+    linear-gradient(180deg,#1C9E8C 0%,#16294A 52%,#0F1B33 100%)}
+.navy .tag{color:#FFFFFF}
+.navy .papel{color:#2FE0D2}
+.navy .arraste{color:#C8D6E5}
 .navy .elipse path{stroke:#2FE0D2}
 .navy .foto{border-color:#2FE0D2}
-.claro{--kw:#137A6E;color:#0B302E;
+.claro{--kw:#1C9E8C;color:#16294A;
   background:
-    radial-gradient(circle at 50% 100%, rgba(28,158,140,.16) 0%, rgba(28,158,140,0) 55%),
-    linear-gradient(180deg,#F1F8F6 0%,#E4F1EE 100%)}
-.claro .aspas,.claro .convite2{color:#137A6E}`,
+    radial-gradient(circle at 50% 100%, rgba(28,158,140,.22) 0%, rgba(28,158,140,0) 55%),
+    linear-gradient(180deg,#EDF1F7 0%,#DBE4EC 100%)}`,
 };
 
 function pagina(fonte, classe, corpo, tema = 'padrao') {
@@ -183,7 +184,7 @@ function cardFinal(d) {
 function cardConvite(d) {
   return `<div class="convite" id="convite">${rich(d.cta)}</div>
     <div class="convite2" id="convite2">${esc(d.cta2)}</div>
-    <div id="seta" style="position:absolute;left:531px">${setaBaixo.replace(/#00CEC9/g, ({ petroleo: '#1C7F86', esmeralda: '#137A6E' })[d.tema] || '#0B8C80')}</div>`;
+    <div id="seta" style="position:absolute;left:531px">${setaBaixo.replace(/#00CEC9/g, '#1C9E8C')}</div>`;
 }
 
 // Ajustes que dependem da medida real do texto (elipse e posições).
