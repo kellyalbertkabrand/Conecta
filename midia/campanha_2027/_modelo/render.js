@@ -1,0 +1,202 @@
+// Conecta 2027 · Visão de Quem Empreende
+// Gera os 7 cards (1080x1350) de um nucleado a partir de dados.json.
+//
+// Uso:  node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta>
+// Saída: <pasta>/cards/card01.png ... card07.png
+//
+// Sequência (alterna navy / claro, nunca 2 navy seguidos):
+//   01 navy  capa: tag + foto + nome + pergunta 1 na elipse
+//   02 claro resposta 1
+//   03 navy  pergunta 2 na elipse + nome
+//   04 claro resposta 2
+//   05 navy  pergunta 3 na elipse + nome
+//   06 claro resposta 3
+//   07 navy  frase de encerramento + foto + nome + convite aos comentários
+//
+// Destaque em turquesa: envolver o trecho com *asteriscos*.
+
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '../../..');
+const FONTE = path.join(ROOT, 'assets/fontes/sora-var.woff2');
+
+const PADRAO = {
+  tag: 'CONECTA 2027 · VISÃO DE QUEM EMPREENDE',
+  papel: 'Nucleada do Conecta',
+  perguntas: [
+    'Como você está preparando sua empresa para *2027?*',
+    'Quais serão suas principais prioridades para *2027?*',
+    'Que ações você já coloca em prática a partir de *janeiro?*',
+  ],
+  cta: 'E você, como está preparando a sua empresa para *2027?*',
+  cta2: 'Conte aqui nos comentários.',
+  arraste: 'arraste',
+};
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, '<b class="kw">$1</b>');
+
+function dataUri(file) {
+  const ext = path.extname(file).slice(1).toLowerCase();
+  const mime = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2' }[ext];
+  return `data:${mime};base64,${fs.readFileSync(file).toString('base64')}`;
+}
+
+// Elipse "feita à mão": contorno levemente irregular, inclinado, com sobreposição no fim.
+function elipse(w, h, seed = 1) {
+  const cx = w / 2, cy = h / 2, rx = w / 2 - 6, ry = h / 2 - 6;
+  const rot = (-2.2 * Math.PI) / 180;
+  const pts = [];
+  const N = 160, start = Math.PI * 0.98, total = Math.PI * 2 + 0.12;
+  for (let i = 0; i <= N; i++) {
+    const t = start + (total * i) / N;
+    const k = 1 + 0.012 * Math.sin(3 * t + seed) + 0.008 * Math.sin(5 * t + seed * 2) - 0.012 * (i / N);
+    const x = rx * k * Math.cos(t), y = ry * k * Math.sin(t);
+    pts.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]);
+  }
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  return `<svg class="elipse" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}"/></svg>`;
+}
+
+const CSS = (fonte) => `
+@font-face{font-family:Sora;src:url(${fonte}) format('woff2');font-weight:100 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Sora,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+.kw{font-weight:inherit;color:var(--kw);font-style:normal}
+.navy{--kw:#00CEC9;color:#F5F8FC;
+  background:
+    radial-gradient(circle at 80% 6%, rgba(0,206,201,.36) 0%, rgba(0,206,201,.14) 28%, rgba(0,206,201,0) 62%),
+    linear-gradient(180deg,#09111F 0%,#0F1B33 45%,#121F3D 100%)}
+.claro{--kw:#0B8C80;color:#14213D;
+  background:
+    radial-gradient(circle at 88% 6%, rgba(0,206,201,.10) 0%, rgba(0,206,201,0) 45%),
+    #F8F9F8}
+.tag{position:absolute;top:86px;left:0;right:0;text-align:center;color:#00CEC9;font-weight:700;font-size:19px;letter-spacing:.2em}
+.foto{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;border:8px solid #00CEC9;background:#fff center/cover no-repeat}
+.nome{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:43px;letter-spacing:-.01em}
+.papel{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:26px;color:#00CEC9}
+.bloco{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
+.elipse{position:absolute;inset:0}
+.elipse path{fill:none;stroke:#00CEC9;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pergunta{position:relative;text-align:center;font-weight:800;font-size:64px;line-height:1.19;letter-spacing:-.015em;max-width:760px}
+.arraste{position:absolute;left:0;right:0;text-align:center;font-weight:500;font-size:26px;color:#8395A7}
+.arraste svg{vertical-align:middle;margin-left:14px}
+.resposta{position:absolute;left:86px;right:108px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:110px}
+.aspas{font-weight:800;font-size:96px;line-height:.6;color:#0B8C80;height:46px;margin-bottom:38px;letter-spacing:-.06em}
+.resposta p{font-weight:600;font-size:44px;line-height:1.39;letter-spacing:-.012em}
+.resposta p + p{margin-top:28px}
+.frase{position:absolute;left:115px;right:115px;text-align:center;font-weight:800;font-size:60px;line-height:1.34;letter-spacing:-.015em}
+.cta{position:absolute;left:150px;right:150px;text-align:center;font-weight:700;font-size:27px;line-height:1.45}
+.cta2{position:absolute;left:0;right:0;text-align:center;font-weight:500;font-size:26px;color:#00CEC9}
+`;
+
+const seta = (w = 36) =>
+  `<svg width="${w}" height="16" viewBox="0 0 ${w} 16"><path d="M0 8H${w - 8}" stroke="#00CEC9" stroke-width="3.5"/><path d="M${w - 12} 1.5L${w} 8L${w - 12} 14.5Z" fill="#00CEC9"/></svg>`;
+const setaBaixo = `<svg width="18" height="40" viewBox="0 0 18 40"><path d="M9 0V28" stroke="#00CEC9" stroke-width="3.5"/><path d="M1.5 26L9 40L16.5 26Z" fill="#00CEC9"/></svg>`;
+
+function pagina(fonte, classe, corpo) {
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS(fonte)}</style></head><body class="${classe}">${corpo}</body></html>`;
+}
+
+function cardPergunta(d, i, capa) {
+  // capa: foto e nome em cima, elipse embaixo. Internas: elipse em cima, nome embaixo.
+  const q = `<div class="bloco" id="bloco"><div class="pergunta" id="q">${i + 1}. ${rich(d.perguntas[i])}</div></div>`;
+  if (capa) {
+    return `<div class="tag">${esc(d.tag)}</div>
+      <div class="foto" style="top:197px;width:310px;height:310px;background-image:url(${d._foto})"></div>
+      <div class="nome" style="top:546px">${esc(d.nome)}</div>
+      <div class="papel" style="top:603px">${esc(d.papel)}</div>
+      ${q.replace('id="bloco"', 'id="bloco" data-cy="900"')}
+      <div class="arraste" style="top:1250px">${esc(d.arraste)}${seta()}</div>`;
+  }
+  return `${q.replace('id="bloco"', 'id="bloco" data-cy="550" data-abaixo="1"')}
+    <div class="nome" id="nome">${esc(d.nome)}</div>
+    <div class="papel" id="papel">${esc(d.papel)}</div>
+    <div class="arraste" style="top:1198px">${esc(d.arraste)}${seta()}</div>`;
+}
+
+function cardResposta(d, i) {
+  const ps = d.respostas[i].map((p) => `<p>${rich(p)}</p>`).join('');
+  return `<div class="resposta"><div class="aspas">“</div>${ps}</div>`;
+}
+
+function cardFinal(d) {
+  return `<div class="frase" id="frase" style="top:300px">“${rich(d.frase)}”</div>
+    <div class="foto" id="foto" style="width:156px;height:156px;border-width:6px;background-image:url(${d._foto})"></div>
+    <div class="nome" id="nome" style="font-size:40px">${esc(d.nome)}</div>
+    <div class="papel" id="papel" style="font-size:26px">${esc(d.papel)}</div>
+    <div class="cta" style="top:1088px">${rich(d.cta)}</div>
+    <div class="cta2" style="top:1182px">${esc(d.cta2)}</div>
+    <div style="position:absolute;left:531px;top:1236px">${setaBaixo}</div>`;
+}
+
+// Ajustes que dependem da medida real do texto (elipse e posições).
+async function ajustar(page) {
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => {
+    const b = document.getElementById('bloco');
+    if (b) {
+      const q = document.getElementById('q').getBoundingClientRect();
+      const w = Math.min(1010, q.width + 290), h = q.height + 175;
+      b.style.width = w + 'px'; b.style.height = h + 'px';
+      const cy = +b.dataset.cy; b.style.top = cy - h / 2 + 'px';
+      b.insertAdjacentHTML('afterbegin', window.__elipse(w, h));
+      if (b.dataset.abaixo) {
+        const base = cy + h / 2;
+        document.getElementById('nome').style.top = base + 14 + 'px';
+        document.getElementById('papel').style.top = base + 72 + 'px';
+      }
+    }
+    const f = document.getElementById('frase');
+    if (f) {
+      const r = f.getBoundingClientRect();
+      const top = Math.max(250, 640 - r.height - 40);
+      f.style.top = top + 'px';
+      const y = top + r.height + 70;
+      document.getElementById('foto').style.top = y + 'px';
+      document.getElementById('nome').style.top = y + 186 + 'px';
+      document.getElementById('papel').style.top = y + 240 + 'px';
+    }
+  });
+}
+
+async function main() {
+  const pasta = path.resolve(process.argv[2] || '.');
+  const dados = JSON.parse(fs.readFileSync(path.join(pasta, 'dados.json'), 'utf8'));
+  const d = { ...PADRAO, ...dados };
+  if (!d.nome || !d.foto || !d.respostas || d.respostas.length !== 3 || !d.frase) {
+    throw new Error('dados.json precisa de: nome, foto, respostas (3 listas de parágrafos) e frase');
+  }
+  d._foto = dataUri(path.resolve(pasta, d.foto));
+  const fonte = dataUri(FONTE);
+
+  const cards = [
+    ['navy', cardPergunta(d, 0, true)],
+    ['claro', cardResposta(d, 0)],
+    ['navy', cardPergunta(d, 1, false)],
+    ['claro', cardResposta(d, 1)],
+    ['navy', cardPergunta(d, 2, false)],
+    ['claro', cardResposta(d, 2)],
+    ['navy', cardFinal(d)],
+  ];
+
+  const out = path.join(pasta, 'cards');
+  fs.mkdirSync(out, { recursive: true });
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+  for (let i = 0; i < cards.length; i++) {
+    const [classe, corpo] = cards[i];
+    await page.setContent(pagina(fonte, classe, corpo));
+    await page.evaluate(`window.__elipse = ${elipse.toString()}`);
+    await ajustar(page);
+    const file = path.join(out, `card${String(i + 1).padStart(2, '0')}.png`);
+    await page.screenshot({ path: file });
+    console.log('ok', path.relative(ROOT, file));
+  }
+  await browser.close();
+}
+
+main().catch((e) => { console.error(e.message); process.exit(1); });

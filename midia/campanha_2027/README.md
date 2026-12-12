@@ -13,3 +13,40 @@ Cada nucleado responde às mesmas 3 perguntas sobre 2027.
   o gerador e a legenda.
 - As respostas são fiéis ao texto enviado pelo empresário (só clareza/concisão),
   sem inventar informações.
+
+## Padrão de 7 cards (dez/2026) · gerador automático
+
+Versão enxuta aprovada a partir da Fefa: **uma pergunta por card navy, a
+resposta inteira no card claro seguinte**, alternando fundos.
+
+| # | Fundo | Conteúdo |
+| --- | --- | --- |
+| 01 | navy | tag da série + foto + nome + **1. pergunta** dentro da elipse + "arraste →" |
+| 02 | claro | aspas + resposta 1 (até 3 parágrafos) |
+| 03 | navy | **2. pergunta** na elipse + nome |
+| 04 | claro | resposta 2 |
+| 05 | navy | **3. pergunta** na elipse + nome |
+| 06 | claro | resposta 3 |
+| 07 | navy | frase de impacto entre aspas + foto + nome + "E você, como está preparando a sua empresa para 2027? Conte aqui nos comentários." |
+
+Elementos fixos: Sora, navy com brilho turquesa no canto superior direito,
+elipse turquesa com traço "feito à mão", palavra-chave e "2027" em turquesa
+(no claro, turquesa escuro `#0B8C80` para leitura).
+
+### Como gerar para um novo nucleado
+
+1. Criar a pasta `midia/campanha_2027/<apelido>/` com um `dados.json`
+   (copie `fefa/dados.json`): `nome`, `papel` ("Nucleada/Nucleado do
+   Conecta"), `foto` (caminho para `assets/nucleados/fotos/...`), `respostas`
+   (3 listas de parágrafos) e `frase` (encerramento). Destaques entre
+   `*asteriscos*`. Perguntas, tag e CTA já vêm prontos (podem ser
+   sobrescritos no JSON com `perguntas`, `tag`, `cta`, `cta2`).
+2. Rodar: `node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<apelido>`
+3. Os PNGs saem em `<apelido>/cards/card01.png` a `card07.png` (1080x1350).
+
+Cuidados: respostas fiéis ao que o nucleado enviou (só clareza e concisão);
+até ~60 palavras por parágrafo e 3 parágrafos por card; sem emoji e sem
+travessão na legenda.
+
+Os `slide01` a `slide14.png` e o `gerador_fefa.py` da Fefa são a versão
+anterior (14 slides), mantidos como histórico.
