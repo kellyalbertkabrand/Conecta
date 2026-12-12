@@ -171,6 +171,16 @@ async function ajustar(page) {
       document.getElementById('nome').style.top = y + 186 + 'px';
       document.getElementById('papel').style.top = y + 240 + 'px';
     }
+    // resposta longa: reduz a fonte até caber (mínimo 36px)
+    const resp = document.querySelector('.resposta');
+    if (resp) {
+      const ps = [...resp.querySelectorAll('p')];
+      let fs = 44;
+      while (resp.scrollHeight > 1350 - 0 || resp.firstElementChild.getBoundingClientRect().top < 120) {
+        if (fs <= 36) break;
+        fs -= 1; ps.forEach((p) => { p.style.fontSize = fs + 'px'; });
+      }
+    }
     const c = document.getElementById('convite');
     if (c) {
       const h = c.getBoundingClientRect().height, top = Math.round((1250 - (h + 150)) / 2);
