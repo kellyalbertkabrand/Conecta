@@ -1,17 +1,18 @@
 // Conecta 2027 · Visão de Quem Empreende
-// Gera os 7 cards (1080x1350) de um nucleado a partir de dados.json.
+// Gera os 8 cards (1080x1350) de um nucleado a partir de dados.json.
 //
 // Uso:  node midia/campanha_2027/_modelo/render.js midia/campanha_2027/<pasta>
-// Saída: <pasta>/cards/card01.png ... card07.png
+// Saída: <pasta>/cards/card01.png ... card08.png
 //
 // Sequência (alterna navy / claro, nunca 2 navy seguidos):
 //   01 navy  capa: tag + foto + nome + pergunta 1 na elipse
 //   02 claro resposta 1
-//   03 navy  pergunta 2 na elipse + nome
+//   03 navy  foto + nome + pergunta 2 na elipse
 //   04 claro resposta 2
-//   05 navy  pergunta 3 na elipse + nome
+//   05 navy  foto + nome + pergunta 3 na elipse
 //   06 claro resposta 3
-//   07 navy  frase de encerramento + foto + nome + convite aos comentários
+//   07 navy  frase de encerramento + foto + nome
+//   08 claro convite aos comentários em destaque
 //
 // Destaque em turquesa: envolver o trecho com *asteriscos*.
 
@@ -28,7 +29,7 @@ const PADRAO = {
   perguntas: [
     'Como você está preparando sua empresa para *2027?*',
     'Quais serão suas principais prioridades para *2027?*',
-    'Que ações você já coloca em prática a partir de *janeiro?*',
+    'Que ações você já colocará em prática a partir de *janeiro de 2027?*',
   ],
   cta: 'E você, como está preparando a sua empresa para *2027?*',
   cta2: 'Conte aqui nos comentários.',
@@ -88,9 +89,9 @@ body{font-family:Sora,sans-serif;-webkit-font-smoothing:antialiased;position:rel
 .aspas{font-weight:800;font-size:96px;line-height:.6;color:#0B8C80;height:46px;margin-bottom:38px;letter-spacing:-.06em}
 .resposta p{font-weight:600;font-size:44px;line-height:1.39;letter-spacing:-.012em}
 .resposta p + p{margin-top:28px}
-.frase{position:absolute;left:115px;right:115px;text-align:center;font-weight:800;font-size:60px;line-height:1.34;letter-spacing:-.015em}
-.cta{position:absolute;left:150px;right:150px;text-align:center;font-weight:700;font-size:27px;line-height:1.45}
-.cta2{position:absolute;left:0;right:0;text-align:center;font-weight:500;font-size:26px;color:#00CEC9}
+.frase{text-wrap:balance;position:absolute;left:115px;right:115px;text-align:center;font-weight:800;font-size:60px;line-height:1.34;letter-spacing:-.015em}
+.convite{position:absolute;left:110px;right:110px;text-align:center;font-weight:800;font-size:78px;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.convite2{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:36px;color:#0B8C80}
 `;
 
 const seta = (w = 36) =>
@@ -112,9 +113,10 @@ function cardPergunta(d, i, capa) {
       ${q.replace('id="bloco"', 'id="bloco" data-cy="900"')}
       <div class="arraste" style="top:1250px">${esc(d.arraste)}${seta()}</div>`;
   }
-  return `${q.replace('id="bloco"', 'id="bloco" data-cy="550" data-abaixo="1"')}
-    <div class="nome" id="nome">${esc(d.nome)}</div>
-    <div class="papel" id="papel">${esc(d.papel)}</div>
+  return `<div class="foto" id="foto" style="width:156px;height:156px;border-width:6px;background-image:url(${d._foto})"></div>
+    <div class="nome" id="nome" style="font-size:40px">${esc(d.nome)}</div>
+    <div class="papel" id="papel" style="font-size:26px">${esc(d.papel)}</div>
+    ${q.replace('id="bloco"', 'id="bloco" data-acima="1"')}
     <div class="arraste" style="top:1198px">${esc(d.arraste)}${seta()}</div>`;
 }
 
@@ -128,9 +130,14 @@ function cardFinal(d) {
     <div class="foto" id="foto" style="width:156px;height:156px;border-width:6px;background-image:url(${d._foto})"></div>
     <div class="nome" id="nome" style="font-size:40px">${esc(d.nome)}</div>
     <div class="papel" id="papel" style="font-size:26px">${esc(d.papel)}</div>
-    <div class="cta" style="top:1088px">${rich(d.cta)}</div>
-    <div class="cta2" style="top:1182px">${esc(d.cta2)}</div>
-    <div style="position:absolute;left:531px;top:1236px">${setaBaixo}</div>`;
+`;
+}
+
+// Card 8: convite aos comentários em destaque (fundo claro, depois do navy).
+function cardConvite(d) {
+  return `<div class="convite" id="convite">${rich(d.cta)}</div>
+    <div class="convite2" id="convite2">${esc(d.cta2)}</div>
+    <div id="seta" style="position:absolute;left:531px">${setaBaixo.replace(/#00CEC9/g, '#0B8C80')}</div>`;
 }
 
 // Ajustes que dependem da medida real do texto (elipse e posições).
@@ -142,23 +149,34 @@ async function ajustar(page) {
       const q = document.getElementById('q').getBoundingClientRect();
       const w = Math.min(1010, q.width + 290), h = q.height + 175;
       b.style.width = w + 'px'; b.style.height = h + 'px';
-      const cy = +b.dataset.cy; b.style.top = cy - h / 2 + 'px';
       b.insertAdjacentHTML('afterbegin', window.__elipse(w, h));
-      if (b.dataset.abaixo) {
-        const base = cy + h / 2;
-        document.getElementById('nome').style.top = base + 14 + 'px';
-        document.getElementById('papel').style.top = base + 72 + 'px';
+      if (b.dataset.acima) {
+        // grupo foto + nome + papel + elipse centralizado no card
+        const total = 300 + h, y = Math.round((1170 - total) / 2);
+        document.getElementById('foto').style.top = y + 'px';
+        document.getElementById('nome').style.top = y + 186 + 'px';
+        document.getElementById('papel').style.top = y + 240 + 'px';
+        b.style.top = y + 300 + 'px';
+      } else {
+        const cy = +b.dataset.cy; b.style.top = cy - h / 2 + 'px';
       }
     }
     const f = document.getElementById('frase');
     if (f) {
       const r = f.getBoundingClientRect();
-      const top = Math.max(250, 640 - r.height - 40);
+      const top = Math.round((1250 - (r.height + 70 + 290)) / 2);
       f.style.top = top + 'px';
       const y = top + r.height + 70;
       document.getElementById('foto').style.top = y + 'px';
       document.getElementById('nome').style.top = y + 186 + 'px';
       document.getElementById('papel').style.top = y + 240 + 'px';
+    }
+    const c = document.getElementById('convite');
+    if (c) {
+      const h = c.getBoundingClientRect().height, top = Math.round((1250 - (h + 150)) / 2);
+      c.style.top = top + 'px';
+      document.getElementById('convite2').style.top = top + h + 56 + 'px';
+      document.getElementById('seta').style.top = top + h + 130 + 'px';
     }
   });
 }
@@ -181,6 +199,7 @@ async function main() {
     ['navy', cardPergunta(d, 2, false)],
     ['claro', cardResposta(d, 2)],
     ['navy', cardFinal(d)],
+    ['claro', cardConvite(d)],
   ];
 
   const out = path.join(pasta, 'cards');
