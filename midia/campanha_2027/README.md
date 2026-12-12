@@ -91,6 +91,7 @@ Uso: `"tema": "<nome>"` no `dados.json` ou
 | Fefa | padrao |
 | Gabriela | claro (também gerado em padrao e petroleo) |
 | Eveline | teal + destaque `vivo` (também gerado em esmeralda e ardosia) |
+| Grazi | padrao |
 
 ### Destaque nos cards escuros (opcional)
 
@@ -98,3 +99,12 @@ Uso: `"tema": "<nome>"` no `dados.json` ou
 `vivo` (turquesa-vivo `#2FE0D2`), `branco` (keyword branca, texto gelo) ou
 `grifo` (keyword branca com grifo marinho-profundo). No tema `teal`, usar
 `vivo`: o azul-marinho no destaque foi reprovado.
+
+### Rodízio de tons (regra da série)
+
+Cada carrossel usa um tom de fundo, sempre em rodízio, nesta ordem:
+**padrao (navy) > claro > teal (destaque `vivo`)** e recomeça. Conferir a
+tabela acima para saber qual é o próximo.
+
+Respostas curtas: o gerador aumenta a fonte automaticamente (até 66px) para o
+card não ficar vazio; respostas longas reduzem até 36px.

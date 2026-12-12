@@ -262,6 +262,9 @@ async function ajustar(page) {
     if (resp) {
       const ps = [...resp.querySelectorAll('p')];
       let fs = 44;
+      // resposta curta: aumenta a fonte (até 66px) para o card não ficar vazio
+      const alt = () => ps[ps.length - 1].getBoundingClientRect().bottom - ps[0].getBoundingClientRect().top;
+      while (alt() < 430 && fs < 66) { fs += 2; ps.forEach((p) => { p.style.fontSize = fs + 'px'; p.style.lineHeight = fs > 52 ? '1.3' : ''; }); }
       while (resp.scrollHeight > 1350 - 0 || resp.firstElementChild.getBoundingClientRect().top < 120) {
         if (fs <= 36) break;
         fs -= 1; ps.forEach((p) => { p.style.fontSize = fs + 'px'; });
