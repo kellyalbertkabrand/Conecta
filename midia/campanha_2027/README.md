@@ -90,4 +90,11 @@ Uso: `"tema": "<nome>"` no `dados.json` ou
 | --- | --- |
 | Fefa | padrao |
 | Gabriela | claro (também gerado em padrao e petroleo) |
-| Eveline | teal (também gerado em esmeralda e ardosia) |
+| Eveline | teal + destaque `vivo` (também gerado em esmeralda e ardosia) |
+
+### Destaque nos cards escuros (opcional)
+
+`"destaque"` no `dados.json` muda a cor da palavra-chave nos cards escuros:
+`vivo` (turquesa-vivo `#2FE0D2`), `branco` (keyword branca, texto gelo) ou
+`grifo` (keyword branca com grifo marinho-profundo). No tema `teal`, usar
+`vivo`: o azul-marinho no destaque foi reprovado.

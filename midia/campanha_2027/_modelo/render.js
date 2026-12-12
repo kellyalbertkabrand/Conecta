@@ -177,8 +177,15 @@ const TEMAS = {
     #DBE4EC}`,
 };
 
-function pagina(fonte, classe, corpo, tema = 'padrao') {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS(fonte)}${TEMAS[tema] || ''}</style></head><body class="${classe}">${corpo}</body></html>`;
+// Variações do destaque nos cards escuros (opcional, "destaque" no dados.json).
+const DESTAQUES = {
+  vivo: `.navy{--kw:#2FE0D2}.navy .papel{color:#2FE0D2}`,
+  branco: `.navy{--kw:#FFFFFF;color:#DBE4EC}.navy .nome{color:#FFFFFF}.navy .papel{color:#FFFFFF;font-weight:500}`,
+  grifo: `.navy{--kw:#FFFFFF}.navy .kw{background:linear-gradient(transparent 62%, rgba(22,41,74,.55) 62%, rgba(22,41,74,.55) 92%, transparent 92%);padding:0 .06em}.navy .papel{color:#FFFFFF;font-weight:500}`,
+};
+
+function pagina(fonte, classe, corpo, tema = 'padrao', destaque = '') {
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS(fonte)}${TEMAS[tema] || ''}${DESTAQUES[destaque] || ''}</style></head><body class="${classe}">${corpo}</body></html>`;
 }
 
 function cardPergunta(d, i, capa) {
@@ -275,6 +282,7 @@ async function main() {
   const dados = JSON.parse(fs.readFileSync(path.join(pasta, 'dados.json'), 'utf8'));
   const d = { ...PADRAO, ...dados };
   if (process.argv[3]) d.tema = process.argv[3];
+  if (process.argv[4]) d.destaque = process.argv[4];
   if (d.tema && !(d.tema in TEMAS)) throw new Error('tema inexistente: ' + d.tema + ' (use ' + Object.keys(TEMAS).join(', ') + ')');
   if (!d.nome || !d.foto || !d.respostas || d.respostas.length !== 3 || !d.frase) {
     throw new Error('dados.json precisa de: nome, foto, respostas (3 listas de parágrafos) e frase');
@@ -293,13 +301,13 @@ async function main() {
     ['claro', cardConvite(d)],
   ];
 
-  const out = path.join(pasta, d.tema && d.tema !== 'padrao' ? `cards-${d.tema}` : 'cards');
+  const out = path.join(pasta, (d.tema && d.tema !== 'padrao' ? `cards-${d.tema}` : 'cards') + (process.argv[4] ? `-${d.destaque}` : ''));
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   for (let i = 0; i < cards.length; i++) {
     const [classe, corpo] = cards[i];
-    await page.setContent(pagina(fonte, classe, corpo, d.tema));
+    await page.setContent(pagina(fonte, classe, corpo, d.tema, d.destaque));
     await page.evaluate(`window.__elipse = ${elipse.toString()}`);
     await ajustar(page);
     const file = path.join(out, `card${String(i + 1).padStart(2, '0')}.png`);
