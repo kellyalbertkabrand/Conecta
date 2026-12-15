@@ -25,8 +25,8 @@ const TITULOS=JSON.parse(fs.readFileSync('build/titulos.json','utf8'));
  // títulos: quadros de entrada (15), fixo (1) e saída (9)
  for(const [ti,t] of TITULOS.entries()){
   fs.mkdirSync(`build/tit${ti}`,{recursive:true});
-  const html=(op,blur,dy)=>`<div style="position:absolute;left:0;right:0;top:250px;height:480px;opacity:${op};background:linear-gradient(180deg,rgba(10,20,30,0),rgba(10,20,30,.30) 40%,rgba(10,20,30,.30) 60%,rgba(10,20,30,0))"></div>
-   <div id="t" class="sh" style="position:absolute;left:90px;right:90px;top:${395+dy}px;text-align:center;color:#fff;font-family:Outfit;font-weight:800;font-size:64px;line-height:1.1;text-transform:uppercase;opacity:${op};filter:blur(${blur}px)">${t.linhas.map(l=>`<span style="display:block;white-space:nowrap">${esc(l)}</span>`).join('')}</div>`;
+  const html=(op,blur,dy)=>`<div style="position:absolute;left:0;right:0;top:700px;height:520px;opacity:${op};background:linear-gradient(180deg,rgba(10,20,30,0),rgba(10,20,30,.30) 40%,rgba(10,20,30,.30) 60%,rgba(10,20,30,0))"></div>
+   <div id="t" class="sh" style="position:absolute;left:90px;right:90px;top:50%;transform:translateY(calc(-50% + ${dy}px));text-align:center;color:#fff;font-family:Outfit;font-weight:800;font-size:64px;line-height:1.1;text-transform:uppercase;opacity:${op};filter:blur(${blur}px)">${t.linhas.map(l=>`<span style="display:block;white-space:nowrap">${esc(l)}</span>`).join('')}</div>`;
   await set(html(1,0,0));
   let fsz=64; while(fsz>40 && await p.evaluate(()=>Math.max(...[...document.querySelectorAll('#t span')].map(s=>s.getBoundingClientRect().width)))>900){fsz-=2;await p.evaluate(f=>document.getElementById('t').style.fontSize=f+'px',fsz);}
   let n=0;

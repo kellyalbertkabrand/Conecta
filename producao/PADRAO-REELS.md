@@ -8,13 +8,15 @@ Cartões de marca (abertura/encerramento com logo) seguem em Sora.
 - Outfit 800 (ExtraBold), caixa alta, branco, centralizado.
 - 62 a 66 px; se a linha passar de 900 px, diminuir até caber.
 - Sempre 2 linhas equilibradas, entrelinha cerca de 1,1.
-- Topo do título em y ≈ 370 a 420 px (nunca mais alto), acima da cabeça de quem fala.
+- **Sempre no centro da tela** (centralizado na horizontal e na vertical,
+  bloco centrado em y = 960 px). Ajuste de dez/2026: substitui a regra
+  anterior de topo em y ≈ 370 a 420 px.
 - Margens laterais mínimas de 90 px (texto entre x 90 e 990).
 - Sombra suave: rgb(10,20,30) a 55%, desfoque 6 px, 3 px para baixo. Sem tarja.
 - Entrada: fade com leve desfoque que some, subindo 14 px, em 0,5 s. Saída: fade de 0,3 s.
 - Título de abertura nos primeiros 5 a 7 s; outros só em momentos-chave.
 - Faz sentido sozinho (sem som) e complementa a fala, sem repetir o que é dito.
-- Fundo claro atrás do título: escurecer a faixa com degradê suave, nunca tarja.
+- Fundo claro atrás do título: escurecer a faixa central com degradê suave, nunca tarja.
 
 ## Legenda (discreta)
 - Inter Tight 500 (Medium), 46 px, branca, caixa normal, centralizada.
