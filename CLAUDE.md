@@ -29,6 +29,8 @@ como fonte de verdade antes de criar ou revisar qualquer coisa do Conecta.
   (fundo escuro: branco ou turquesa; fundo claro: navy).
 - Feed: alternar fundos, **nunca 2 cards navy seguidos**.
 - Formatos: 1080×1350 (feed), 1080×1920 (story), 1080×1080, 1920×1080.
+- **Reels (vídeo)**: títulos em Outfit 800 e legendas em Inter Tight 500,
+  conforme `producao/PADRAO-REELS.md` (exceção à regra "só Sora").
 
 **Verbal**
 - Tom editorial, sóbrio, humano e profissional.

@@ -19,6 +19,9 @@ Ficaram de fora: IMG_6441 (frase cortada no meio), IMG_6445 e IMG_6451 (sem
 fala útil), IMG_6455 (vivência começa no meio da frase) e as partes de
 IMG_6444 e IMG_6447 sobre surpresas, mídia e reforma tributária.
 
-Legendas em Sora sobre caixa navy, tag da seção em turquesa e logo oficial
-(PNG). Fonte da edição em `fonte-edicao/` (roteiro com tempos, overlays em
+Títulos e legendas no padrão de Reels (ver `producao/PADRAO-REELS.md`):
+títulos em Outfit 800 nos momentos-chave ("Como foi 2026 para o Conecta",
+"O que um núcleo pode transformar", "Pitch do livro no encontro", "O
+compromisso para 2027") e legendas em Inter Tight 500, até 4 palavras,
+sincronizadas com a fala. Cartão final com a assinatura do Conecta. Fonte da edição em `fonte-edicao/` (roteiro com tempos, overlays em
 Playwright e montagem em ffmpeg).
