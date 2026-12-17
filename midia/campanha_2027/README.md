@@ -13,3 +13,17 @@ Cada nucleado responde às mesmas 3 perguntas sobre 2027.
   o gerador e a legenda.
 - As respostas são fiéis ao texto enviado pelo empresário (só clareza/concisão),
   sem inventar informações.
+
+## Carrosséis gerados (17/12/2026)
+
+19 carrosséis no padrão da Fefa, um por pasta (aline, andrea, bruna, carolina,
+eloisa, eveline, fernanda-chanas, gabriela, grazi, jaina, jaqueline, juliana,
+jussara, luiza, marui, pedro, suzana-natalia, zila, zita). Cada pasta tem os 7
+slides, o `config.json` com os textos e a `legenda.txt` (sem emoji, sem travessão).
+
+Para gerar de novo: `python3 gerador.py <pasta>/config.json` (o gerador usa as
+fotos de `assets/nucleados/fotos/` e as fontes Sora de `midia/videos_finais/`;
+ajuste os caminhos ROOT e PHOTOS no topo se rodar em outro lugar).
+
+Cópia de entrega no Google Drive: 23 - Conecta › Carrosséis 2027 - Nuclados,
+uma pasta por nucleado com os slides e o doc da legenda.
