@@ -141,6 +141,7 @@ for qi in range(3):
     if qi>0: slides.append(("q",qi,False))
     slides.append(("a",qi))
 slides.append(("close",))
+slides.append(("cta",))
 def save(im,i): im.convert("RGB").save(OUT+f"/slide{i+1:02d}.png",quality=94)
 def nlines(d,text,f,maxw): L,_=wrapw(d,parse_words(text),f,maxw); return len(L)
 def qfont(d,text,maxw,hi=70,lo=52):
@@ -199,17 +200,22 @@ for i,s in enumerate(slides):
         d.text((78,y-90),"“",font=F(100,"eb"),fill=TL)
         draw_paras(d,85,y,A[qi],af,W-170,lh,TX,TL,pgap)
         save(im,i); continue
-    # close — frase com aspas coladas (um pouco mais acima) + foto, nome e CTA com seta
-    f=F(60,"eb"); maxw=W-200; hh=rich_h(d,CLOSE,f,maxw,78)
-    y=288
-    draw_rich(d,0,y,CLOSE,f,maxw,78,TX,TL,center=True); y+=hh+66
-    pcirc(im,148,W/2,y+74,rw=6); y+=148+40
-    ctext(d,W/2,y,NAME,F(40,"eb"),TX); ctext(d,W/2,y+54,SUBROLE,F(27,"sb"),TL)
-    # CTA com setinha para baixo
+    if s[0]=="close":
+        # penúltimo: frase da pessoa + foto + nome, grupo centralizado
+        f=F(64,"eb"); maxw=W-200; lh=82; hh=rich_h(d,CLOSE,f,maxw,lh)
+        grp=hh+70+200+40+44+54
+        y=(H-grp)//2
+        draw_rich(d,0,y,CLOSE,f,maxw,lh,TX,TL,center=True); y+=hh+70
+        pcirc(im,200,W/2,y+100,rw=7); y+=200+40
+        ctext(d,W/2,y,NAME,F(42,"eb"),TX); ctext(d,W/2,y+56,SUBROLE,F(28,"sb"),TL)
+        save(im,i); continue
+    # último: pergunta para a pessoa + convite para comentar
     CTA="E você, como está preparando a sua empresa para *2027?*"
-    cf=F(29,"eb"); ch=rich_h(d,CTA,cf,760,40); cy=H-262
-    draw_rich(d,0,cy,CTA,cf,760,40,TX,TL,center=True); cy+=ch+14
-    ctext(d,W/2,cy,"Conte aqui nos comentários.",F(27,"sb"),TL)
-    darrow(d,W/2,cy+54,TL)
+    cf=F(80,"eb"); lh=96; ch=rich_h(d,CTA,cf,860,lh)
+    grp=ch+56+40+70
+    cy=(H-grp)//2
+    draw_rich(d,0,cy,CTA,cf,860,lh,TX,TL,center=True); cy+=ch+56
+    ctext(d,W/2,cy,"Conte aqui nos comentários.",F(38,"sb"),TL)
+    darrow(d,W/2,cy+70,TL,w=30,th=6)
     save(im,i)
 print("slides:",len(slides))
