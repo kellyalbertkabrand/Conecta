@@ -152,7 +152,7 @@ def qfont(d,text,maxw,hi=70,lo=52):
 
 for i,s in enumerate(slides):
     TEMA=CFG.get("tema","navy")
-    teal=(TEMA=="teal" and i==0)
+    teal=(TEMA=="teal" and s[0]=="q")
     white=(i%2==0) if TEMA=="claro" else (i%2==1)
     TX=B_TX if white else N_TX; SUB=B_SUB if white else N_SUB; MUT=B_MUT if white else N_MUT; TL=TEALW if white else TEAL
     RING=TEAL; RING_PH=TEAL; ARW=TEAL
