@@ -8,13 +8,21 @@ LOGO_B=ROOT+"/conecta/midia/logos/Logo Conecta (azul).png"
 PHOTOS=["/home/claude/conecta/assets/nucleados/"+p for p in CFG["fotos"]]
 OUT=HERE+"/slides"; os.makedirs(OUT,exist_ok=True)
 W,H=1080,1350
+RING_PH=(0,206,201)
 TEAL=(0,206,201); TEALW=(11,140,128)
 N_BG0=(9,16,32); N_BG1=(18,33,61); N_TX=(245,248,252); N_SUB=(188,201,224); N_MUT=(120,138,170)
 B_TX=(18,33,61); B_SUB=(74,92,120); B_MUT=(150,165,192)
 def F(s,w): return ImageFont.truetype(os.path.join(FD,{"eb":"Sora-ExtraBold.ttf","b":"Sora-Bold.ttf","sb":"Sora-SemiBold.ttf","rg":"Sora-Regular.ttf","lt":"Sora-Light.ttf"}[w]),int(s))
 logoW=Image.open(LOGO_W).convert("RGBA"); logoB=Image.open(LOGO_B).convert("RGBA")
 
-def bg(white):
+def bg(white,teal=False):
+    if teal:
+        a=np.zeros((H,W,3),np.float32); top=np.array((0,206,201)); bot=np.array((0,160,158))
+        for y in range(H): a[y,:,:]=top+(bot-top)*(y/H)
+        yy,xx=np.mgrid[0:H,0:W]; cx,cy=W*0.85,H*0.05; r=np.sqrt((xx-cx)**2+(yy-cy)**2)/(W*1.0)
+        g=np.clip(1-r,0,1)**2.4
+        for i,c in enumerate((120,236,232)): a[:,:,i]=a[:,:,i]*(1-g*0.45)+c*g*0.45
+        return Image.fromarray(np.clip(a,0,255).astype(np.uint8),"RGB").convert("RGBA")
     if white:
         a=np.full((H,W,3),250,np.float32); yy,xx=np.mgrid[0:H,0:W]; cx,cy=W*0.88,H*0.06; r=np.sqrt((xx-cx)**2+(yy-cy)**2)/(W*1.0)
         g=np.clip(1-r,0,1)**2.6
@@ -28,13 +36,12 @@ def bg(white):
     return Image.fromarray(np.clip(a,0,255).astype(np.uint8),"RGB").convert("RGBA")
 def circ(diam,ph=0):
     src=Image.open(PHOTOS[ph]).convert("RGB"); s=min(src.size); R=int(s/2-11)
-    cx,cy=src.width//2,src.height//2; c=src.crop((cx-R,cy-R,cx+R,cy+R)).resize((diam,diam),Image.LANCZOS)
-    c=c.filter(ImageFilter.UnsharpMask(radius=2.2,percent=120,threshold=2))
+    cx,cy=src.width//2,src.height//2; c=src.crop((cx-R,cy-R,cx+R,cy+R)).resize((diam,diam),Image.BICUBIC)
     m=Image.new("L",(diam,diam),0); ImageDraw.Draw(m).ellipse((0,0,diam,diam),fill=255)
     o=Image.new("RGBA",(diam,diam),(0,0,0,0)); o.paste(c,(0,0),m); return o
 def pcirc1(im,diam,cx,cy,rw,k):
     ph=circ(diam,k); im.alpha_composite(ph,(int(cx-diam/2),int(cy-diam/2)))
-    if rw: ImageDraw.Draw(im).ellipse((cx-diam/2-rw/2,cy-diam/2-rw/2,cx+diam/2+rw/2,cy+diam/2+rw/2),outline=TEAL,width=rw)
+    if rw: ImageDraw.Draw(im).ellipse((cx-diam/2-rw/2,cy-diam/2-rw/2,cx+diam/2+rw/2,cy+diam/2+rw/2),outline=RING_PH,width=rw)
 def pcirc(im,diam,cx,cy,rw=8):
     n=len(PHOTOS)
     if n==1: return pcirc1(im,diam,cx,cy,rw,0)
@@ -91,9 +98,9 @@ def ctext(d,cx,y,t,f,fill,ls=0):
     b=d.textbbox((0,0),t,font=f); d.text((cx-(b[2]-b[0])/2,y),t,font=f,fill=fill)
 def arrow(d,x,y,w,color,th=5):
     d.line((x,y,x+w,y),fill=color,width=th); d.polygon([(x+w-2,y-8),(x+w-2,y+8),(x+w+12,y)],fill=color)
-def swipe(d,cx,y,color):
+def swipe(d,cx,y,color,ac=None):
     t="arraste"; f=F(26,"sb"); tw=d.textlength(t,font=f); x=cx-(tw+40)/2
-    d.text((x,y),t,font=f,fill=color); arrow(d,x+tw+14,y+15,24,TEAL)
+    d.text((x,y),t,font=f,fill=color); arrow(d,x+tw+14,y+15,24,ac or TEAL)
 def darrow(d,cx,y,color,w=24,th=5):
     d.line((cx,y,cx,y+w),fill=color,width=th); d.polygon([(cx-9,y+w-2),(cx+9,y+w-2),(cx,y+w+13)],fill=color)
 def qbox(d,text,f,maxw,lh):
@@ -143,9 +150,14 @@ def qfont(d,text,maxw,hi=70,lo=52):
     return F(lo,"eb")
 
 for i,s in enumerate(slides):
-    white=(i%2==1)
+    TEMA=CFG.get("tema","navy")
+    teal=(TEMA=="teal" and i==0)
+    white=(i%2==0) if TEMA=="claro" else (i%2==1)
     TX=B_TX if white else N_TX; SUB=B_SUB if white else N_SUB; MUT=B_MUT if white else N_MUT; TL=TEALW if white else TEAL
-    im=bg(white); d=ImageDraw.Draw(im)
+    RING=TEAL; RING_PH=TEAL; ARW=TEAL
+    if teal:
+        TX=(18,33,61); SUB=(18,33,61); MUT=(18,33,61); TL=(255,255,255); RING=(255,255,255); RING_PH=(255,255,255); ARW=(18,33,61)
+    im=bg(white,teal); d=ImageDraw.Draw(im)
     if s[0]=="q":
         qi=s[1]; cover=s[2]; QT="%d. "%(qi+1)+Q[qi]
         if cover:
@@ -162,8 +174,8 @@ for i,s in enumerate(slides):
             qy=yn+56+172
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
             mw,nl=qbox(d,QT,qf,maxw,lh)
-            circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+78,nl*lh/2+96,TEAL)
-            swipe(d,W/2,H-98,MUT)
+            circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+78,nl*lh/2+96,RING)
+            swipe(d,W/2,H-98,MUT,ARW)
         else:
             # pergunta maior com numero na frente, centralizada no meio + nome igual à capa
             maxw=740; qf=qfont(d,QT,maxw,hi=84,lo=60); lh=int(qf.size*1.18); hh=rich_h(d,QT,qf,maxw,lh)
@@ -171,7 +183,7 @@ for i,s in enumerate(slides):
             qy=(H-grp)//2-10
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
             mw,nl=qbox(d,QT,qf,maxw,lh)
-            circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+80,nl*lh/2+98,TEAL)
+            circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+80,nl*lh/2+98,RING)
             y=qy+hh+110
             ctext(d,W/2,y,NAME,F(44,"eb"),TX)
             ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
