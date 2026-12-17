@@ -135,6 +135,24 @@ NAME=CFG["nome"]; SUBROLE=CFG.get("sub","Nucleada do Conecta")
 Q=CFG.get("perguntas",["Como você está preparando sua empresa para *2027?*","Quais serão suas principais prioridades para *2027?*","Que ações você já coloca em prática a partir de *janeiro?*"])
 A=CFG["respostas"]
 CLOSE=CFG["fecho"]
+def fix_quotes(t):
+    # aspas e pontuação final seguem a cor da palavra vizinha
+    b=t.strip()
+    if b.endswith(".*”*") and b.count("*")%2==1: b=b[:-4]+"*.*”*"
+    for a in ("*“*","“"):
+        if b.startswith(a): b=b[len(a):]; break
+    for a in ("*”*","”"):
+        if b.endswith(a): b=b[:-len(a)]; break
+    b="*“"+b[1:] if b.startswith("*") else "“"+b
+    if b.endswith("*"): b=b[:-1]+"”*"
+    elif len(b)>1 and b[-2]=="*" and b[-1] in ".!?": b=b[:-2]+b[-1]+"”*"
+    else: b=b+"”"
+    if b.count("*")%2: b=b+"*"
+    return b
+CLOSE=fix_quotes(CLOSE)
+import re as _re
+def punct_in(t): return _re.sub(r'\*([.,;:!?]+)', r'\1*', t)
+CLOSE=punct_in(CLOSE); A=[punct_in(a) for a in A]
 
 slides=[("q",0,True)]
 for qi in range(3):
