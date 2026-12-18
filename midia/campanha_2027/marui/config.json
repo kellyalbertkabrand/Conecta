@@ -7,11 +7,11 @@
  "ig": "@maruirosa",
  "empresa": "Com Lucro",
  "respostas": [
-  "Somos *3 sócios* e, com a ajuda de uma especialista, montamos nosso *planejamento estratégico* para *2027*.",
-  "Buscar constante *desenvolvimento pessoal e profissional*.\nParticipar de forma efetiva de *grupos de networking*, buscando aproximação para parcerias.\nVender mais, melhorando o *ticket médio*.",
+  "Nós somos *3 sócios* e, com ajuda de uma especialista, montamos nosso *planejamento estratégico* para *2027*.",
+  "Buscar constante *desenvolvimento pessoal e profissional*.\nParticipação efetiva em *grupos de networking*, buscando aproximação para parcerias.\nVender mais, melhorando o *ticket médio*.",
   "Estamos intensificando contatos para fechar *boas parcerias*."
  ],
- "fecho": "*“*Desenvolvimento constante, *networking* e *boas parcerias* para crescer em 2027.*”*",
+ "fecho": "Buscar constante *desenvolvimento pessoal e profissional*.",
  "legenda": "hoje quem compartilha a sua visão é a Maruí Rosa ({ig}), da Com Lucro.\n\nPara 2027, os três sócios da Com Lucro já têm o planejamento estratégico pronto, feito com o apoio de uma especialista. As prioridades: desenvolvimento pessoal e profissional, participação efetiva em grupos de networking e vender mais, com um ticket médio melhor.\n\nUma visão que conversa com o que move o Conecta: parcerias que fazem os negócios crescerem juntos.\n\nE para você, o planejamento de 2027 do seu negócio já está no papel?",
  "tema": "claro",
  "ajuste": [
@@ -24,5 +24,10 @@
     330
    ]
   }
+ ],
+ "respostas_v1": [
+  "Somos *3 sócios* e, com a ajuda de uma especialista, montamos nosso *planejamento estratégico* para *2027*.",
+  "Buscar constante *desenvolvimento pessoal e profissional*.\nParticipar de forma efetiva de *grupos de networking*, buscando aproximação para parcerias.\nVender mais, melhorando o *ticket médio*.",
+  "Estamos intensificando contatos para fechar *boas parcerias*."
  ]
 }

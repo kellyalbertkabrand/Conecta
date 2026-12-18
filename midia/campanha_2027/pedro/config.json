@@ -8,11 +8,11 @@
  "empresa": "Maná sem Glúten",
  "sub": "Nucleado do Conecta",
  "respostas": [
-  "Focados no *ambiente interno*, nas áreas que temos controle: *qualidade do produto*, sinergia da equipe, aperfeiçoamento de processos e comunicação.",
-  "Identificar necessidades do mercado em que ainda podemos contribuir.\nCriar um *produto mais saudável*, indo totalmente contra as tendências do mercado atual: *validade longa e excesso de aditivos*.",
+  "Focados no *ambiente interno*, nas áreas sobre as quais temos controle: *qualidade do produto*, sinergia da equipe, aperfeiçoamento de processos e comunicação.",
+  "Identificar necessidades do mercado em que ainda podemos contribuir. Criar um *produto mais saudável*, indo totalmente contra as tendências do mercado atual (validade e excesso de aditivos).",
   "Revisão de processos, estruturação da *tributação*, *precificação*, contratos e modelos de negócio."
  ],
- "fecho": "*“*Criar um *produto mais saudável*, na contramão das tendências do mercado.*”*",
+ "fecho": "Criar um *produto mais saudável*, indo totalmente contra as tendências do mercado atual.",
  "legenda": "hoje quem compartilha a sua visão é o Pedro Nogueira, da {ig}.\n\nPara 2027, a Maná sem Glúten olha para dentro: qualidade do produto, equipe, processos, comunicação, tributação e precificação. E aposta num caminho próprio: criar um produto mais saudável, na contramão do mercado, sem excesso de aditivos.\n\nUma visão que conversa com o que move o Conecta: cuidar do que está ao nosso alcance para crescer.\n\nE para você, onde está a diferença do seu produto em 2027?",
  "tema": "teal",
  "ajuste": [
@@ -25,5 +25,10 @@
     480
    ]
   }
+ ],
+ "respostas_v1": [
+  "Focados no *ambiente interno*, nas áreas que temos controle: *qualidade do produto*, sinergia da equipe, aperfeiçoamento de processos e comunicação.",
+  "Identificar necessidades do mercado em que ainda podemos contribuir.\nCriar um *produto mais saudável*, indo totalmente contra as tendências do mercado atual: *validade longa e excesso de aditivos*.",
+  "Revisão de processos, estruturação da *tributação*, *precificação*, contratos e modelos de negócio."
  ]
 }

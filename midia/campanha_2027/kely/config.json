@@ -7,11 +7,11 @@
  "ig": "@pampasgarden_paisagismo",
  "empresa": "Pampas Garden",
  "respostas": [
-  "Buscando sempre estar *atualizados* e *capacitando a equipe*, para deixar todos o mais *preparados* possível.",
+  "Buscando sempre estar *atualizados*, *capacitando a equipe* e deixando todos o mais *preparados* possível.",
   "Em uma época em que a IA está dominando o mercado, buscar o atendimento *humanizado e personalizado* aos nossos clientes.",
-  "Em *2027*, nossa prioridade segue sendo o *desenvolvimento e a qualificação da equipe*.\nTambém vamos desenvolver *novos produtos* para atender as necessidades dos clientes e investir em *equipamentos modernos*, que melhoram e facilitam o trabalho da equipe."
+  "Em *2027*, nossa prioridade segue sendo o investimento no desenvolvimento e qualificação da equipe. Desenvolvimento de *novos produtos* para atender as necessidades dos nossos clientes, além de investimento em *equipamentos modernos*, buscando melhorar e facilitar o trabalho da equipe."
  ],
- "fecho": "Em uma época em que a IA domina o mercado, buscar o atendimento *humanizado e personalizado*.",
+ "fecho": "Em uma época em que a IA está dominando o mercado, buscar o atendimento *humanizado e personalizado* aos nossos clientes.",
  "tema": "navy",
  "ajuste": [
   {
@@ -23,5 +23,10 @@
     210
    ]
   }
+ ],
+ "respostas_v1": [
+  "Buscando sempre estar *atualizados* e *capacitando a equipe*, para deixar todos o mais *preparados* possível.",
+  "Em uma época em que a IA está dominando o mercado, buscar o atendimento *humanizado e personalizado* aos nossos clientes.",
+  "Em *2027*, nossa prioridade segue sendo o *desenvolvimento e a qualificação da equipe*.\nTambém vamos desenvolver *novos produtos* para atender as necessidades dos clientes e investir em *equipamentos modernos*, que melhoram e facilitam o trabalho da equipe."
  ]
 }

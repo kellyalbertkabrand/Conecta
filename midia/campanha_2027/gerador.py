@@ -183,10 +183,47 @@ import re as _re
 def punct_in(t): return _re.sub(r'\*([.,;:!?]+)', r'\1*', t)
 CLOSE=punct_in(CLOSE); A=[punct_in(a) for a in A]
 
+import re as _re2
+_dd=ImageDraw.Draw(Image.new("RGB",(10,10)))
+PFS=42; PMAX=H-380
+def _fits(t,fs=PFS): return paras_h(_dd,t,F(fs,"sb"),W-170,int(fs*1.34),int(fs*0.62))<=PMAX
+def _bal(chunks):
+    out=[]; carry=False
+    for c in chunks:
+        c=("*" if carry else "")+c
+        carry=c.count("*")%2==1
+        if carry: c=c+"*"
+        out.append(c.replace("**",""))
+    return out
+def paginate(text):
+    units=[]
+    for p in text.split("\n"):
+        if _fits(p): units.append((p,True)); continue
+        ss=_re2.split(r'(?<=[.!?:])\*?\s+', p)
+        # reconstrói preservando marcação
+        parts=[]; rest=p
+        for sseg in _re2.finditer(r'.*?[.!?:]\*?(?=\s|$)|.+$', p):
+            seg=sseg.group(0).strip()
+            if seg: parts.append(seg)
+        parts=_bal(parts)
+        cur=""
+        for sg in parts:
+            tr=(cur+" "+sg).strip()
+            if cur and not _fits(tr): units.append((cur,False)); cur=sg
+            else: cur=tr
+        if cur: units.append((cur,True))
+    pages=[]; cur=""
+    for u,_ in units:
+        tr=(cur+"\n"+u) if cur else u
+        if cur and not _fits(tr): pages.append(cur); cur=u
+        else: cur=tr
+    if cur: pages.append(cur)
+    return pages
+AP=[paginate(a) for a in A]
 slides=[("q",0,True)]
 for qi in range(3):
     if qi>0: slides.append(("q",qi,False))
-    slides.append(("a",qi))
+    for k,pg in enumerate(AP[qi]): slides.append(("a",qi,k,pg))
 slides.append(("close",))
 slides.append(("cta",))
 def save(im,i): im.convert("RGB").save(OUT+f"/slide{i+1:02d}.png",quality=94)
@@ -200,7 +237,11 @@ def qfont(d,text,maxw,hi=70,lo=52):
 for i,s in enumerate(slides):
     TEMA=CFG.get("tema","navy")
     teal=(TEMA=="teal" and s[0]=="q")
-    white=(i%2==0) if TEMA=="claro" else (i%2==1)
+    CL=(TEMA=="claro")
+    if s[0]=="q": white=CL
+    elif s[0]=="a": white=(not CL) or (s[2]%2==1)
+    elif s[0]=="close": white=CL
+    else: white=not CL
     TX=B_TX if white else N_TX; SUB=B_SUB if white else N_SUB; MUT=B_MUT if white else N_MUT; TL=TEALW if white else TEAL
     RING=TEAL; RING_PH=TEAL; ARW=TEAL
     if teal:
@@ -238,18 +279,20 @@ for i,s in enumerate(slides):
             swipe(d,W/2,H-150,MUT)
         save(im,i); continue
     if s[0]=="a":
-        qi=s[1]
-        for fs in range(45,33,-1):
+        qi=s[1]; TXT=s[3]
+        for fs in range(45,PFS-1,-1):
             af=F(fs,"sb"); lh=int(fs*1.34); pgap=int(fs*0.62)
-            htot=paras_h(d,A[qi],af,W-170,lh,pgap)
-            if htot<=H-300: break
+            htot=paras_h(d,TXT,af,W-170,lh,pgap)
+            if htot<=PMAX: break
         y=max(200,(H-htot)//2-10)
-        d.text((78,y-90),"“",font=F(100,"eb"),fill=TL)
-        draw_paras(d,85,y,A[qi],af,W-170,lh,TX,TL,pgap)
+        if s[2]==0: d.text((78,y-90),"“",font=F(100,"eb"),fill=TL)
+        draw_paras(d,85,y,TXT,af,W-170,lh,TX,TL,pgap)
         save(im,i); continue
     if s[0]=="close":
         # penúltimo: frase da pessoa + foto + nome, grupo centralizado
-        f=F(64,"eb"); maxw=W-200; lh=82; hh=rich_h(d,CLOSE,f,maxw,lh)
+        for cfs in range(64,43,-2):
+            f=F(cfs,"eb"); maxw=W-200; lh=int(cfs*1.28); hh=rich_h(d,CLOSE,f,maxw,lh)
+            if hh<=lh*6: break
         grp=hh+70+200+40+44+54
         y=(H-grp)//2
         draw_rich(d,0,y,CLOSE,f,maxw,lh,TX,TL,center=True); y+=hh+70

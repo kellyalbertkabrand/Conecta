@@ -7,11 +7,11 @@
  "ig": "@sougrazimartini",
  "empresa": "The One",
  "respostas": [
-  "Lendo as previsões, *escutando clientes* e desenhando uma *nova frente de serviço*.\nAcredito que *2027* vai nos exigir *criatividade e resiliência*. Será momento de estreitar o vínculo com os clientes.",
-  "Fortalecer *parcerias* e a *presença nas redes*.",
-  "Ainda em *dezembro*, estou lançando o meu *primeiro produto na Hotmart*.\nEste é específico para mulheres, mas o objetivo é lançar outros, também para um *público misto*."
+  "Lendo as previsões, *escutando clientes*, desenhando uma *nova frente de serviço*. Acredito que *2027* irá nos exigir *criatividade e resiliência*. Será momento de estreitar o vínculo com os clientes.",
+  "Fortalecer *parcerias* e *presença nas redes*.",
+  "Estou lançando, ainda em *dezembro*, o meu primeiro produto na plataforma Hotmart. Este é específico para mulheres, mas o objetivo é lançar outros para um *público misto*."
  ],
- "fecho": "*“*2027 vai nos exigir *criatividade e resiliência*.*”*",
+ "fecho": "Acredito que 2027 irá nos exigir *criatividade e resiliência*.",
  "legenda": "hoje quem compartilha a sua visão é a Grazi Martini ({ig}), da The One.\n\nPara 2027, a Grazi aposta em escutar os clientes, abrir uma nova frente de serviço e fortalecer parcerias e presença nas redes. E já começa agora: o primeiro produto dela na Hotmart sai ainda em dezembro.\n\nUma visão que conversa com o que move o Conecta: criatividade, resiliência e vínculo com quem está perto.\n\nE para você, o que 2027 vai exigir do seu negócio?",
  "tema": "navy",
  "ajuste": [
@@ -24,5 +24,10 @@
     420
    ]
   }
+ ],
+ "respostas_v1": [
+  "Lendo as previsões, *escutando clientes* e desenhando uma *nova frente de serviço*.\nAcredito que *2027* vai nos exigir *criatividade e resiliência*. Será momento de estreitar o vínculo com os clientes.",
+  "Fortalecer *parcerias* e a *presença nas redes*.",
+  "Ainda em *dezembro*, estou lançando o meu *primeiro produto na Hotmart*.\nEste é específico para mulheres, mas o objetivo é lançar outros, também para um *público misto*."
  ]
 }
