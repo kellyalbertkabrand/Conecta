@@ -1,1 +1,28 @@
-{"nome": "Jussara Ferreira", "fotos": ["fotos/jussara-ferreira.jpg"], "pasta": "JUSSARA FERREIRA | AVENTURINA SEMIJOIAS", "ig": "@aventurinasemijoias", "empresa": "Aventurina Semijoias", "respostas": ["2026 foi um ano de mudanças e aprendizados. Decidi olhar para a *Aventurina* de outra forma: o crescimento precisa caminhar junto com *qualidade de vida*.\nPara *2027*, vamos diversificar os canais de venda para além do consignado: *venda direta, atacado e atendimento corporativo*, com atenção às mudanças fiscais e tributárias.", "Fortalecer a *gestão interna*: estoque, sistemas, processos e finanças, e planejar o crescimento da equipe de consultoras.\nAumentar o faturamento sem comprometer a *qualidade dos produtos*, mesmo num segmento impactado pelas oscilações do preço do ouro.", "Vou intensificar a *presença digital*, a divulgação e o relacionamento com clientes e consultoras, abrindo vendas no atacado e atendimento corporativo.\nTambém vou fortalecer parcerias com fornecedores e estabelecer *metas mais claras*, com planejamento e decisões mais estratégicas."], "fecho": "*“*Não quero apenas vender mais. Quero uma empresa *mais organizada, preparada e sustentável*.*”*", "legenda": "hoje quem compartilha a sua visão é a Jussara Ferreira, da Aventurina Semijoias ({ig}).\n\nDepois de um 2026 de mudanças, a Jussara prepara a Aventurina para uma nova fase: diversificar os canais além do consignado, com venda direta, atacado e atendimento corporativo, e fortalecer a gestão diante das mudanças fiscais e das oscilações do preço do ouro. Tudo sem abrir mão da qualidade.\n\nUma visão que conversa com o que move o Conecta: crescer com planejamento e equilíbrio.\n\nE para você, o que significa crescer de forma sustentável em 2027?", "tema": "teal"}
+{
+ "nome": "Jussara Ferreira",
+ "fotos": [
+  "fotos/jussara-ferreira.jpg"
+ ],
+ "pasta": "JUSSARA FERREIRA | AVENTURINA SEMIJOIAS",
+ "ig": "@aventurinasemijoias",
+ "empresa": "Aventurina Semijoias",
+ "respostas": [
+  "2026 foi um ano de mudanças e aprendizados. Decidi olhar para a *Aventurina* de outra forma: o crescimento precisa caminhar junto com *qualidade de vida*.\nPara *2027*, vamos diversificar os canais de venda para além do consignado: *venda direta, atacado e atendimento corporativo*, com atenção às mudanças fiscais e tributárias.",
+  "Fortalecer a *gestão interna*: estoque, sistemas, processos e finanças, e planejar o crescimento da equipe de consultoras.\nAumentar o faturamento sem comprometer a *qualidade dos produtos*, mesmo num segmento impactado pelas oscilações do preço do ouro.",
+  "Vou intensificar a *presença digital*, a divulgação e o relacionamento com clientes e consultoras, abrindo vendas no atacado e atendimento corporativo.\nTambém vou fortalecer parcerias com fornecedores e estabelecer *metas mais claras*, com planejamento e decisões mais estratégicas."
+ ],
+ "fecho": "*“*Não quero apenas vender mais. Quero uma empresa *mais organizada, preparada e sustentável*.*”*",
+ "legenda": "hoje quem compartilha a sua visão é a Jussara Ferreira, da Aventurina Semijoias ({ig}).\n\nDepois de um 2026 de mudanças, a Jussara prepara a Aventurina para uma nova fase: diversificar os canais além do consignado, com venda direta, atacado e atendimento corporativo, e fortalecer a gestão diante das mudanças fiscais e das oscilações do preço do ouro. Tudo sem abrir mão da qualidade.\n\nUma visão que conversa com o que move o Conecta: crescer com planejamento e equilíbrio.\n\nE para você, o que significa crescer de forma sustentável em 2027?",
+ "tema": "teal",
+ "ajuste": [
+  {
+   "src": "foto.jpg",
+   "box": [
+    15,
+    60,
+    355,
+    400
+   ]
+  }
+ ]
+}

@@ -1,1 +1,24 @@
-{"nome": "Eveline Pinheiro", "fotos": ["fotos/eveline-pinheiro.jpg"], "pasta": "EVELINE PINHEIRO | VERDADE INTERIOR", "ig": "@euevelinepinheiro", "empresa": "Verdade Interior", "respostas": ["Com uma reestruturação do *relacionamento com clientes*. Organizei todo o meu CRM com base no atendimento individual e personalizado.\nQuero entender cada pessoa como um ser único: a história dela, o momento que vive e o que quer construir. É dessa *escuta* que nasce cada próximo passo da *Verdade Interior*.", "Desenvolver e ampliar a *Mentoria Verdade Interior*. Há *12 anos* acompanho pessoas a tirar do papel um sonho, sem esperar validação.\nNa mentoria, a pessoa realiza o sonho e *se fortalece por dentro*, e é esse fortalecimento que sustenta o crescimento da vida e do negócio dela.", "A empresa já está rodando um *plano estratégico de 90 dias*, com análises semanais das ações e dos resultados. A cada ciclo, o plano é revisado a partir desses dados.\nPara *2027*, todo o marketing e todas as vendas estão direcionados para a *mentoria*, que passa a ser o centro do negócio."], "fecho": "*“*A pessoa realiza o sonho e *se fortalece por dentro*. É isso que sustenta o crescimento.*”*", "legenda": "hoje quem compartilha a sua visão é a Eveline Pinheiro, da Verdade Interior ({ig}).\n\nPara 2027, a Eveline coloca a Mentoria Verdade Interior no centro do negócio. Há 12 anos ela acompanha pessoas a tirar sonhos do papel, e agora reorganizou todo o relacionamento com clientes a partir da escuta individual, com um plano estratégico de 90 dias revisado semana a semana.\n\nUma visão que conversa com o que move o Conecta: pessoas que fortalecem pessoas.\n\nE para você, qual sonho do seu negócio precisa sair do papel em 2027?", "tema": "teal"}
+{
+ "nome": "Eveline Pinheiro",
+ "fotos": [
+  "fotos/eveline-pinheiro.jpg"
+ ],
+ "pasta": "EVELINE PINHEIRO | VERDADE INTERIOR",
+ "ig": "@euevelinepinheiro",
+ "empresa": "Verdade Interior",
+ "respostas": [
+  "Com uma reestruturação do *relacionamento com clientes*. Organizei todo o meu CRM com base no atendimento individual e personalizado.\nQuero entender cada pessoa como um ser único: a história dela, o momento que vive e o que quer construir. É dessa *escuta* que nasce cada próximo passo da *Verdade Interior*.",
+  "Desenvolver e ampliar a *Mentoria Verdade Interior*. Há *12 anos* acompanho pessoas a tirar do papel um sonho, sem esperar validação.\nNa mentoria, a pessoa realiza o sonho e *se fortalece por dentro*, e é esse fortalecimento que sustenta o crescimento da vida e do negócio dela.",
+  "A empresa já está rodando um *plano estratégico de 90 dias*, com análises semanais das ações e dos resultados. A cada ciclo, o plano é revisado a partir desses dados.\nPara *2027*, todo o marketing e todas as vendas estão direcionados para a *mentoria*, que passa a ser o centro do negócio."
+ ],
+ "fecho": "*“*A pessoa realiza o sonho e *se fortalece por dentro*. É isso que sustenta o crescimento.*”*",
+ "legenda": "hoje quem compartilha a sua visão é a Eveline Pinheiro, da Verdade Interior ({ig}).\n\nPara 2027, a Eveline coloca a Mentoria Verdade Interior no centro do negócio. Há 12 anos ela acompanha pessoas a tirar sonhos do papel, e agora reorganizou todo o relacionamento com clientes a partir da escuta individual, com um plano estratégico de 90 dias revisado semana a semana.\n\nUma visão que conversa com o que move o Conecta: pessoas que fortalecem pessoas.\n\nE para você, qual sonho do seu negócio precisa sair do papel em 2027?",
+ "tema": "teal",
+ "ajuste": [
+  {
+   "dy": 0.06,
+   "fill": true,
+   "inset": 4
+  }
+ ]
+}
