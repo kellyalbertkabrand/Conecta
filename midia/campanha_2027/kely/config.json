@@ -1,0 +1,27 @@
+{
+ "nome": "Kely Souza",
+ "fotos": [
+  "fotos/kely-souza.jpg"
+ ],
+ "pasta": "KELY SOUZA | PAMPAS GARDEN",
+ "ig": "@pampasgarden_paisagismo",
+ "empresa": "Pampas Garden",
+ "respostas": [
+  "Buscando sempre estar *atualizados* e *capacitando a equipe*, para deixar todos o mais *preparados* possível.",
+  "Em uma época em que a IA está dominando o mercado, buscar o atendimento *humanizado e personalizado* aos nossos clientes.",
+  "Em *2027*, nossa prioridade segue sendo o *desenvolvimento e a qualificação da equipe*.\nTambém vamos desenvolver *novos produtos* para atender as necessidades dos clientes e investir em *equipamentos modernos*, que melhoram e facilitam o trabalho da equipe."
+ ],
+ "fecho": "Em uma época em que a IA domina o mercado, buscar o atendimento *humanizado e personalizado*.",
+ "tema": "navy",
+ "ajuste": [
+  {
+   "src": "foto.jpg",
+   "box": [
+    0,
+    0,
+    210,
+    210
+   ]
+  }
+ ]
+}
