@@ -114,7 +114,7 @@ def card(item,out):
     _,fs,L=best; fl,fb=F(fs,"lt"),F(fs,"b"); lh=int(fs*1.3)
     qh=0
     tagh=24; gap1=70; gap2=90
-    foot=dia if white else 140
+    foot=dia if white else 50
     total=tagh+gap1+qh+len(L)*lh+gap2+foot
     y=(H-total)//2
     x=(W-spaced_w(tag))/2
@@ -141,9 +141,7 @@ def card(item,out):
         y+=gap2
         lg=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"logo","wm_branco.png")).convert("RGBA"); lw=300; lg=lg.resize((lw,int(lg.height*lw/lg.width)),Image.LANCZOS)
         im.alpha_composite(lg,((W-lw)//2,int(y)))
-        f=F(30,"rg"); ty=y+lg.height+18
-        for t in ("Pessoas que","fortalecem pessoas."):
-            d.text(((W-d.textlength(t,font=f))/2,ty),t,font=f,fill=SUB); ty+=40
+
     im.convert("RGB").save(out)
 if __name__=="__main__":
     items=json.load(open(sys.argv[1])); od=sys.argv[2]; os.makedirs(od,exist_ok=True)
