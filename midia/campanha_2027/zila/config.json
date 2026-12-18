@@ -16,9 +16,13 @@
  "tema": "claro",
  "ajuste": [
   {
-   "dy": 0.06,
-   "ring": true,
-   "fill": true
+   "src": "foto.jpg",
+   "box": [
+    0,
+    0,
+    460,
+    460
+   ]
   }
  ]
 }

@@ -16,9 +16,13 @@
  "tema": "teal",
  "ajuste": [
   {
-   "dy": 0.06,
-   "fill": true,
-   "inset": 4
+   "src": "foto.jpg",
+   "box": [
+    30,
+    0,
+    530,
+    500
+   ]
   }
  ]
 }

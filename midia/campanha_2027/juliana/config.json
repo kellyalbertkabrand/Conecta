@@ -16,10 +16,13 @@
  "tema": "claro",
  "ajuste": [
   {
-   "dy": 0.06,
-   "ring": true,
-   "fill": true,
-   "ring_in": 22
+   "src": "foto.jpg",
+   "box": [
+    80,
+    0,
+    520,
+    440
+   ]
   }
  ]
 }
