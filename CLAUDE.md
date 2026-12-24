@@ -62,6 +62,12 @@ como fonte de verdade antes de criar ou revisar qualquer coisa do Conecta.
 - Biblioteca de mídia (logos dos nucleados, fotos de eventos, vídeos, PDFs,
   campanha 2027): `midia/`.
 
+## Modelos de peças
+
+Antes de criar carrossel, card comemorativo, story, capa ou Reels, leia
+`02-identidade-visual/08-modelos-de-pecas.md`: lá estão os modelos prontos
+(geradores) e o padrão de texto, elementos, fotos e legendas.
+
 ## Ao alterar algo
 
 Se mudar uma regra, cor ou layout, atualize o arquivo `.md` correspondente e

@@ -25,6 +25,7 @@ Projeto de marca: **KA | Inteligência para Marcas** (Kelly Albert).
 | Guia de Negócios (site com os nucleados) | [`guia-de-negocios/`](guia-de-negocios/README.md) |
 | Foto, logo e dados de cada nucleado | [`assets/nucleados/`](assets/nucleados/README.md) |
 | Biblioteca de mídia (logos, fotos, vídeos, PDFs, campanha 2027) | [`midia/`](midia/README.md) |
+| Modelos de peças prontos (carrossel, Reels, capa, Natal) e padrão de produção | [`02-identidade-visual/08-modelos-de-pecas.md`](02-identidade-visual/08-modelos-de-pecas.md) |
 | Instruções para a IA em um chat novo | [`CLAUDE.md`](CLAUDE.md) |
 
 ## Links oficiais

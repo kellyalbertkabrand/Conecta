@@ -33,3 +33,4 @@ O navy oficial do sistema é `#1B2A4A`. Algumas peças usam tons vizinhos da
 mesma família: o guia de negócios (`#14233F` / `#16294A`), as capas de
 destaque (`#16233F`) e a página de sugestões de capas (`#16233F`). Em peça
 nova, use `#1B2A4A` ou os gradientes oficiais.
+- [`08-modelos-de-pecas.md`](08-modelos-de-pecas.md): modelos prontos e padrão de produção (carrossel, Reels, capa, card comemorativo).

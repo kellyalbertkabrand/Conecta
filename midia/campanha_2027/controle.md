@@ -4,35 +4,19 @@ Atualizado em 17/12/2026 com o documento `respostas-nucleados-dez-2026.pdf`
 (21 respostas de 22 nucleados, a partir dos arquivos que a Bruna enviou).
 Entre parênteses, a cor de fundo do card (rodízio Azul-marinho > Claro > Teal).
 
-## ✅ Carrossel pronto (6)
+## ✅ Carrossel pronto (22)
 
-1. ✅ Fernanda Pereira (Azul-marinho)
-2. ✅ Gabriela Piccinini (Claro)
-3. ✅ Eveline Pinheiro (Teal)
-4. ✅ Grazi Martini (Azul-marinho)
-5. ✅ Melissa Mônego (Claro)
-6. ✅ Kely Souza · Pampas Garden (Teal)
+Os 21 da ordem de publicação (`ordem-publicacao.json`, gerados com
+`gerador.py`) + a Kely Souza (gerada com `_modelo/render.js`, pasta `kely/`).
 
-## Texto recebido, carrossel a fazer (16 carrosséis, 17 nucleados)
-
-Ordem alfabética do documento; a cor segue o rodízio a partir da Kely.
-
-7. Aline Spader · Suleds (Azul-marinho)
-8. Andrea Vonburg · Burgs Gravações (Claro)
-9. Bruna Bizotto · Casa Forte (Teal)
-10. Carolina Bedin Frigeri · Amor de Bicho (Azul-marinho)
-11. Eloisa Nunes · Parkolor (Claro)
-12. Fernanda Chanas · Intercity Hotéis (Teal)
-13. Jaina Schefer · Psicóloga (Azul-marinho)
-14. Jaqueline Langer · Bendito Grau (Claro)
-15. Juliana Kerbes · JK Clínica Integrativa (Teal)
-16. Jussara Ferreira · Aventurina Semijoias (Azul-marinho)
-17. Luiza Schramm · Arquitetura (Claro)
-18. Maruí Rosa · Com Lucro (Teal)
-19. Pedro Nogueira · Maná sem Glúten (Azul-marinho)
-20. Suzana Bauer e Natália Machado · Bauer & Machado Advogadas, carrossel conjunto (Claro)
-21. Zilá Hubler · Espaço Herbalife da Zilá (Teal)
-22. Zita Conte · Central de Imóveis (Azul-marinho)
+1. ✅ Fernanda Pereira · 2. ✅ Gabriela Piccinini · 3. ✅ Eveline Pinheiro ·
+4. ✅ Grazi Martini · 5. ✅ Melissa Mônego · 6. ✅ Aline Spader ·
+7. ✅ Andrea Vonburg · 8. ✅ Bruna Bizotto · 9. ✅ Carolina Bedin Frigeri ·
+10. ✅ Eloisa Nunes · 11. ✅ Fernanda Chanas · 12. ✅ Jaina Schefer ·
+13. ✅ Jaqueline Langer · 14. ✅ Juliana Kerbes · 15. ✅ Jussara Ferreira ·
+16. ✅ Luiza Schramm · 17. ✅ Maruí Rosa · 18. ✅ Pedro Nogueira ·
+19. ✅ Suzana Bauer e Natália Machado · 20. ✅ Zilá Hubler · 21. ✅ Zita Conte ·
+22. ✅ Kely Souza (Teal)
 
 ## Falta enviar (10)
 
