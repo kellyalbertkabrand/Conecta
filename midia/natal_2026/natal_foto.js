@@ -23,22 +23,22 @@ const card1=`<html><head><style>${base}
 .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:96px 100px 84px}
 .tag{color:#00CEC9;font-size:24px;font-weight:600;letter-spacing:.34em}
 .arv{margin-top:40px}
-h1{margin-top:48px;font-weight:200;font-size:66px;line-height:1.12;letter-spacing:-.01em}
-h1 b{font-weight:700;color:#00CEC9}
-p{margin-top:32px;font-weight:300;font-size:31px;line-height:1.45;color:#E4EAF2;max-width:820px;text-wrap:balance}
+h1{margin-top:44px;font-weight:200;font-size:56px;line-height:1.16;letter-spacing:-.01em}
+h1 b{display:block;margin-top:6px;font-weight:700;font-size:86px;line-height:1.05;color:#00CEC9}
+p{margin-top:34px;font-weight:300;font-size:36px;line-height:1.45;color:#E4EAF2;max-width:820px;text-wrap:balance}
 .fim{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:20px}
 .sw{font-weight:400;font-size:22px;letter-spacing:.08em;color:#F5F8FC;opacity:.85}
 .logo{height:46px}
 </style></head><body><div class="bg"></div><div class="ov"></div><div class="c">
 <div class="tag">FELIZ NATAL</div><div class="arv">${arvore(450,370)}</div>
-<h1>Natal é estar junto.<br>E juntos foi como vivemos<br><b>todo este ano.</b></h1>
+<h1>Natal é estar junto.<br>E juntos foi como vivemos<b>todo este ano.</b></h1>
 <p>Obrigado a cada nucleado pelas amizades, pela confiança e pela rede de apoio que construímos em 2026.</p>
 <div class="fim"><div class="sw">arraste &rarr;</div><img class="logo" src="${logo}"></div></div></body></html>`;
 const card2=`<html><head><style>${base}
-.f{position:absolute;inset:0;background:url(${foto}) center/cover}
-.g{position:absolute;left:0;right:0;bottom:0;height:430px;background:linear-gradient(0deg,rgba(10,18,34,.92) 0%,rgba(15,27,51,.7) 45%,rgba(15,27,51,0) 100%)}
-.t{position:absolute;left:0;right:0;bottom:84px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
-.ass{font-weight:300;font-size:30px;line-height:1.4;color:#F5F8FC}.ass b{font-weight:600;color:#00CEC9}
+.f{position:absolute;inset:0;background:url(${foto}) center/cover;filter:brightness(1.16) contrast(1.02)}
+.g{position:absolute;left:0;right:0;bottom:0;height:600px;background:linear-gradient(0deg,rgba(10,18,34,.90) 0%,rgba(15,27,51,.78) 40%,rgba(15,27,51,0) 100%)}
+.t{position:absolute;left:0;right:0;bottom:150px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.ass{text-shadow:0 2px 8px rgba(10,18,34,.5);font-weight:300;font-size:32px;line-height:1.4;color:#F5F8FC}.ass b{font-weight:600;color:#00CEC9}
 .logo{height:42px}
 </style></head><body><div class="f"></div><div class="g"></div>
 <div class="t"><div class="ass">Pessoas que fortalecem pessoas.<br><b>Negócios que crescem juntos.</b></div><img class="logo" src="${logo}"></div></body></html>`;

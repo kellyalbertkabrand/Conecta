@@ -16,7 +16,7 @@ const WORDMARK = {
   branco: '/clientes/conecta/conecta-wordmark-branco.png',
   navy: '/clientes/conecta/conecta-wordmark-marinho.png',
 }
-const RATIO_WORDMARK = 2517 / 400 // largura/altura do PNG do wordmark
+const RATIO_WORDMARK = 2198 / 375 // largura/altura do PNG do wordmark
 
 /** Só o ícone (assinatura no rodapé dos slides internos). */
 export function ConectaIconeAssinatura({

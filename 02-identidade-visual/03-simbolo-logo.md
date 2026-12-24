@@ -20,7 +20,7 @@ funciona sozinho (avatar, capa de destaque, assinatura).
 | `conecta-wordmark-branco.png` | palavra "CONECTA" | Branco |
 | `conecta-wordmark-marinho.png` | palavra "CONECTA" | Navy |
 
-Proporção do wordmark: `2517 / 400` (largura/altura).
+Proporção do wordmark: `2198 / 375` (largura/altura). Arquivos refeitos em dez/2026 a partir do original completo (`midia/logos/conecta_e_parceiros/Conecta-nome-branco.png`): os PNGs antigos tinham a base do C, do O e do segundo C cortada.
 
 ## 3. Lockup (símbolo + palavra + tagline)
 
