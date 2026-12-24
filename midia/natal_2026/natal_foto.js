@@ -23,16 +23,16 @@ const card1=`<html><head><style>${base}
 .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:96px 100px 84px}
 .tag{color:#00CEC9;font-size:24px;font-weight:600;letter-spacing:.34em}
 .arv{margin-top:40px}
-h1{margin-top:48px;font-weight:200;font-size:74px;line-height:1.12;letter-spacing:-.01em}
+h1{margin-top:48px;font-weight:200;font-size:66px;line-height:1.12;letter-spacing:-.01em}
 h1 b{font-weight:700;color:#00CEC9}
-p{margin-top:32px;font-weight:300;font-size:31px;line-height:1.45;color:#E4EAF2;max-width:820px}
+p{margin-top:32px;font-weight:300;font-size:31px;line-height:1.45;color:#E4EAF2;max-width:820px;text-wrap:balance}
 .fim{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:20px}
 .sw{font-weight:400;font-size:22px;letter-spacing:.08em;color:#F5F8FC;opacity:.85}
 .logo{height:46px}
 </style></head><body><div class="bg"></div><div class="ov"></div><div class="c">
 <div class="tag">FELIZ NATAL</div><div class="arv">${arvore(450,370)}</div>
-<h1>Que o Natal celebre<br>tudo o que<br><b>crescemos juntos.</b></h1>
-<p>Obrigado a cada nucleado por um 2026 de confiança, desenvolvimento e rede de apoio.</p>
+<h1>Natal é estar junto.<br>E juntos foi como vivemos<br><b>todo este ano.</b></h1>
+<p>Obrigado a cada nucleado pelas amizades, pela confiança e pela rede de apoio que construímos em 2026.</p>
 <div class="fim"><div class="sw">arraste &rarr;</div><img class="logo" src="${logo}"></div></div></body></html>`;
 const card2=`<html><head><style>${base}
 .f{position:absolute;inset:0;background:url(${foto}) center/cover}

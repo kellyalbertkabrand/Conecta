@@ -24,7 +24,7 @@ body{width:${W}px;height:${H}px;overflow:hidden;font-family:Sora;-webkit-font-sm
  display:flex;flex-direction:column;align-items:center;text-align:center;padding:${story?260:96}px 100px ${story?250:84}px}
 .tag{color:#00CEC9;font-size:24px;font-weight:600;letter-spacing:.34em}
 .arv{margin-top:${story?70:46}px}
-h1{margin-top:${story?80:52}px;font-weight:200;font-size:${story?84:74}px;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h1{margin-top:${story?80:52}px;font-weight:200;font-size:${story?68:66}px;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
 h1 b{font-weight:700;color:#00CEC9}
 p{margin-top:${story?44:32}px;font-weight:300;font-size:${story?34:31}px;line-height:1.45;color:#DCE4EE;max-width:820px;text-wrap:balance}
 .fim{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -33,8 +33,8 @@ p{margin-top:${story?44:32}px;font-weight:300;font-size:${story?34:31}px;line-he
 </style></head><body>
 <div class="tag">FELIZ NATAL</div>
 <div class="arv">${arvore(story?560:470,story?470:390)}</div>
-<h1>Que o Natal celebre tudo o que <b>crescemos juntos.</b></h1>
-<p>Obrigado a cada nucleado por um 2026 de confiança, desenvolvimento e rede de apoio.</p>
+<h1>Natal é estar junto.<br>E juntos foi como vivemos<br><b>todo este ano.</b></h1>
+<p>Obrigado a cada nucleado pelas amizades, pela confiança e pela rede de apoio que construímos em 2026.</p>
 <div class="fim"><div class="ass">Pessoas que fortalecem pessoas. Negócios que crescem juntos.</div><img class="logo" src="${logo}"></div>
 </body></html>`;
 (async()=>{const b=await chromium.launch();
