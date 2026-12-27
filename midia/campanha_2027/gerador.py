@@ -1,13 +1,16 @@
 import os,math,random,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import json,sys
-ROOT="/home/claude/sistemaka"; CFG=json.load(open(sys.argv[1])); HERE=os.path.dirname(os.path.abspath(sys.argv[1]))
-FD=ROOT+"/conecta/midia/videos_finais/retrospectiva_2026_fontes/fonts"
-LOGO_W=ROOT+"/conecta/midia/logos/Logo Conecta (branco).png"
-LOGO_B=ROOT+"/conecta/midia/logos/Logo Conecta (azul).png"
-PHOTOS=["/home/claude/conecta/assets/nucleados/"+p for p in CFG["fotos"]]
-OUT=HERE+"/slides"; os.makedirs(OUT,exist_ok=True)
-W,H=1080,1350
+REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),"../.."))
+ROOT=os.environ.get("CONECTA_ROOT_SISTEMAKA",os.path.dirname(REPO)+"/_sk"); CFG=json.load(open(sys.argv[1])); HERE=os.path.dirname(os.path.abspath(sys.argv[1]))
+FD=REPO+"/midia/videos_finais/retrospectiva_2026_fontes/fonts"
+LOGO_W=REPO+"/midia/logos/Logo Conecta (branco).png"
+LOGO_B=REPO+"/midia/logos/Logo Conecta (azul).png"
+PHOTOS=[REPO+"/assets/nucleados/"+p for p in CFG["fotos"]]
+# formato: CONECTA_FORMATO=quadrado gera 1080x1080 em slides-1080x1080/
+SQ=os.environ.get("CONECTA_FORMATO")=="quadrado"
+OUT=HERE+("/slides-1080x1080" if SQ else "/slides"); os.makedirs(OUT,exist_ok=True)
+W,H=1080,(1080 if SQ else 1350)
 RING_PH=(0,206,201)
 TEAL=(0,206,201); TEALW=(11,140,128)
 N_BG0=(9,16,32); N_BG1=(18,33,61); N_TX=(245,248,252); N_SUB=(188,201,224); N_MUT=(120,138,170)
@@ -185,7 +188,7 @@ CLOSE=punct_in(CLOSE); A=[punct_in(a) for a in A]
 
 import re as _re2
 _dd=ImageDraw.Draw(Image.new("RGB",(10,10)))
-PFS=42; PMAX=H-380
+PFS=(38 if SQ else 42); PMAX=(H-270 if SQ else H-380)
 def _fits(t,fs=PFS): return paras_h(_dd,t,F(fs,"sb"),W-170,int(fs*1.34),int(fs*0.62))<=PMAX
 def _bal(chunks):
     out=[]; carry=False
@@ -251,32 +254,34 @@ for i,s in enumerate(slides):
         qi=s[1]; cover=s[2]; QT="%d. "%(qi+1)+Q[qi]
         if cover:
             # topo: nome da série discreto
-            ctext(d,W/2,86,"CONECTA 2027  ·  VISÃO DE QUEM EMPREENDE",F(18,"sb"),TL,ls=3)
+            ctext(d,W/2,(64 if SQ else 86),"CONECTA 2027  ·  VISÃO DE QUEM EMPREENDE",F(18,"sb"),TL,ls=3)
             # grupo (foto maior + nome + pergunta com numero na frente) centralizado
-            maxw=680; qf=qfont(d,QT,maxw,hi=64); lh=int(qf.size*1.2); hh=rich_h(d,QT,qf,maxw,lh)
-            grp=300+44+56+172+hh
-            top=(H-grp)//2-74
-            pcirc(im,300,W/2,top+150)
-            yn=top+300+44
+            PD=(210 if SQ else 300); GQ=(150 if SQ else 172)
+            maxw=(700 if SQ else 680); qf=qfont(d,QT,maxw,hi=(54 if SQ else 64),lo=(44 if SQ else 52)); lh=int(qf.size*1.2); hh=rich_h(d,QT,qf,maxw,lh)
+            grp=PD+44+56+GQ+hh
+            top=(H-grp)//2-(40 if SQ else 74)
+            pcirc(im,PD,W/2,top+PD//2)
+            yn=top+PD+(34 if SQ else 44)
             ctext(d,W/2,yn,NAME,NF(44),TX)
             ctext(d,W/2,yn+56,SUBROLE,F(27,"sb"),TL)
-            qy=yn+56+172
+            qy=yn+56+GQ
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
             mw,nl=qbox(d,QT,qf,maxw,lh)
             circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+78,nl*lh/2+96,RING)
-            swipe(d,W/2,H-98,MUT,ARW)
+            swipe(d,W/2,H-(70 if SQ else 98),MUT,ARW)
         else:
             # pergunta maior com numero na frente, centralizada no meio + nome igual à capa
-            maxw=740; qf=qfont(d,QT,maxw,hi=84,lo=60); lh=int(qf.size*1.18); hh=rich_h(d,QT,qf,maxw,lh)
-            grp=hh+110+44+60
+            maxw=740; qf=qfont(d,QT,maxw,hi=(72 if SQ else 84),lo=(54 if SQ else 60)); lh=int(qf.size*1.18); hh=rich_h(d,QT,qf,maxw,lh)
+            GN=(96 if SQ else 110)
+            grp=hh+GN+44+60
             qy=(H-grp)//2-10
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
             mw,nl=qbox(d,QT,qf,maxw,lh)
             circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+80,nl*lh/2+98,RING)
-            y=qy+hh+110
+            y=qy+hh+GN
             ctext(d,W/2,y,NAME,NF(44),TX)
             ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
-            swipe(d,W/2,H-150,MUT)
+            swipe(d,W/2,H-(90 if SQ else 150),MUT)
         save(im,i); continue
     if s[0]=="a":
         qi=s[1]; TXT=s[3]
@@ -284,24 +289,25 @@ for i,s in enumerate(slides):
             af=F(fs,"sb"); lh=int(fs*1.34); pgap=int(fs*0.62)
             htot=paras_h(d,TXT,af,W-170,lh,pgap)
             if htot<=PMAX: break
-        y=max(200,(H-htot)//2-10)
+        y=max((160 if SQ else 200),(H-htot)//2-10)
         if s[2]==0: d.text((78,y-90),"“",font=F(100,"eb"),fill=TL)
         draw_paras(d,85,y,TXT,af,W-170,lh,TX,TL,pgap)
         save(im,i); continue
     if s[0]=="close":
         # penúltimo: frase da pessoa + foto + nome, grupo centralizado
-        for cfs in range(64,43,-2):
+        CP=(150 if SQ else 200); CG=(50 if SQ else 70)
+        for cfs in range((58 if SQ else 64),39,-2):
             f=F(cfs,"eb"); maxw=W-200; lh=int(cfs*1.28); hh=rich_h(d,CLOSE,f,maxw,lh)
-            if hh<=lh*6: break
-        grp=hh+70+200+40+44+54
+            if hh<=lh*(5 if SQ else 6): break
+        grp=hh+CG+CP+40+44+54
         y=(H-grp)//2
-        draw_rich(d,0,y,CLOSE,f,maxw,lh,TX,TL,center=True); y+=hh+70
-        pcirc(im,200,W/2,y+100,rw=7); y+=200+40
+        draw_rich(d,0,y,CLOSE,f,maxw,lh,TX,TL,center=True); y+=hh+CG
+        pcirc(im,CP,W/2,y+CP//2,rw=7); y+=CP+(30 if SQ else 40)
         ctext(d,W/2,y,NAME,NF(42),TX); ctext(d,W/2,y+56,SUBROLE,F(28,"sb"),TL)
         save(im,i); continue
     # último: pergunta para a pessoa + convite para comentar
     CTA="E você, como está preparando a sua empresa para *2027?*"
-    cf=F(80,"eb"); lh=96; ch=rich_h(d,CTA,cf,860,lh)
+    cf=F((74 if SQ else 80),"eb"); lh=(88 if SQ else 96); ch=rich_h(d,CTA,cf,860,lh)
     grp=ch+56+40+70
     cy=(H-grp)//2
     draw_rich(d,0,cy,CTA,cf,860,lh,TX,TL,center=True); cy+=ch+56

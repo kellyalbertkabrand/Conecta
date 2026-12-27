@@ -40,3 +40,15 @@ esmeralda, ardosia. Exemplos com os primeiros nucleados em `_modelo/exemplos/`
 e o carrossel da Kely Souza em `kely/`. O padrão completo (textos, cores,
 pontuação, legendas) está em `02-identidade-visual/08-modelos-de-pecas.md`.
 Controle de quem entregou: `controle.md`.
+
+## Versão quadrada 1080x1080
+
+Todos os 23 carrosséis também existem em 1080x1080, na pasta
+`slides-1080x1080/` de cada nucleado (mesmos textos, fotos e cores; o layout
+foi refeito para o quadrado, não cortado). Para gerar:
+
+    CONECTA_FORMATO=quadrado python3 midia/campanha_2027/gerador.py midia/campanha_2027/<pasta>/config.json
+
+Sem a variável, o gerador continua produzindo o 1080x1350 em `slides/`
+(idêntico ao aprovado). No quadrado, respostas longas podem ocupar um card a
+mais ou a menos que no 1080x1350.

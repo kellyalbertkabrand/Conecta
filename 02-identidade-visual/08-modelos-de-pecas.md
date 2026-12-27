@@ -65,7 +65,9 @@ Gerador: `midia/campanha_2027/_modelo/render.js` ·
 `dados.json` na pasta (nome, papel, foto, respostas em 3 listas de parágrafos,
 frase, tema, destaque). Exemplos em `midia/campanha_2027/_modelo/exemplos/` e
 em `midia/campanha_2027/kely/`. A série publicada em 2026 foi gerada com
-`midia/campanha_2027/gerador.py` (mesma estrutura).
+`midia/campanha_2027/gerador.py` (mesma estrutura), que também produz a
+versão quadrada 1080x1080 com `CONECTA_FORMATO=quadrado` (pasta
+`slides-1080x1080/` de cada nucleado).
 
 1. Capa escura: tag da série, foto em círculo, nome, "Nucleada do Conecta",
    pergunta 1 dentro de uma elipse desenhada à mão, "arraste →".
