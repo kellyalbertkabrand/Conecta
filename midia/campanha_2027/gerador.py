@@ -188,7 +188,7 @@ CLOSE=punct_in(CLOSE); A=[punct_in(a) for a in A]
 
 import re as _re2
 _dd=ImageDraw.Draw(Image.new("RGB",(10,10)))
-PFS=(38 if SQ else 42); PMAX=(H-270 if SQ else H-380)
+PFS=42; PMAX=(H-270 if SQ else H-380)  # fonte igual nos dois formatos: no quadrado, o texto que não cabe vai para outro card
 def _fits(t,fs=PFS): return paras_h(_dd,t,F(fs,"sb"),W-170,int(fs*1.34),int(fs*0.62))<=PMAX
 def _bal(chunks):
     out=[]; carry=False
