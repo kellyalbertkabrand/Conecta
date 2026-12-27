@@ -35,8 +35,33 @@ def bg(white,teal=False):
     for i,c in enumerate(TEAL): a[:,:,i]=a[:,:,i]*(1-g*0.4)+c*g*0.4
     return Image.fromarray(np.clip(a,0,255).astype(np.uint8),"RGB").convert("RGBA")
 def circ(diam,ph=0):
-    src=Image.open(PHOTOS[ph]).convert("RGB"); s=min(src.size); R=int(s/2-11)
-    cx,cy=src.width//2,src.height//2; c=src.crop((cx-R,cy-R,cx+R,cy+R)).resize((diam,diam),Image.BICUBIC)
+    import cv2
+    AJ=(CFG.get("ajuste") or [{}]*len(PHOTOS))
+    aj=AJ[ph] if ph<len(AJ) else {}
+    p=aj.get("src") or PHOTOS[ph]
+    if aj.get("src") and not os.path.isabs(p): p=os.path.join(HERE,p)
+    a=cv2.cvtColor(np.array(Image.open(p).convert("RGB")),cv2.COLOR_RGB2BGR)
+    h,w=a.shape[:2]; s=min(h,w)
+    m=np.zeros((h,w),np.uint8)
+    if aj.get("ring"):
+        r0=int(s/2-aj.get("ring_in",14)); m[:]=255; cv2.circle(m,(w//2,h//2),r0,0,-1)
+    if "box" in aj: x0,y0,x1,y1=aj["box"]
+    else:
+        R=int(s/2-aj.get("inset",11)); x0,y0,x1,y1=w//2-R,h//2-R,w//2+R,h//2+R
+    side=(x1-x0)*aj.get("zoom",1.0); cx=(x0+x1)/2; cy=(y0+y1)/2-aj.get("dy",0)*side
+    P=s; a=cv2.copyMakeBorder(a,P,P,P,P,cv2.BORDER_REPLICATE if not aj.get("fill") else cv2.BORDER_CONSTANT,value=0)
+    if aj.get("ring") or aj.get("fill"):
+        e=aj.get("edge",4); m[:e,:]=255; m[-e:,:]=255; m[:,:e]=255; m[:,-e:]=255
+        m=cv2.copyMakeBorder(m,P,P,P,P,cv2.BORDER_CONSTANT,value=255 if aj.get("fill") else 0); a[m>0]=0
+        # inpaint at reduced size for speed, then blend only masked area
+        sc=0.5; sm=cv2.resize(a,None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA); mm=cv2.resize(m,None,fx=sc,fy=sc,interpolation=cv2.INTER_NEAREST)
+        ip=cv2.inpaint(sm,mm,12,cv2.INPAINT_TELEA); ip=cv2.resize(ip,(a.shape[1],a.shape[0]),interpolation=cv2.INTER_CUBIC)
+        ip=cv2.GaussianBlur(ip,(0,0),6)
+        mf=cv2.GaussianBlur(m,(0,0),2).astype(np.float32)[:,:,None]/255.0
+        a[m>0]=ip[m>0]; a=(a*(1-mf)+ip*mf).astype(np.uint8)
+    X0=int(round(cx-side/2+P)); Y0=int(round(cy-side/2+P)); S=int(round(side))
+    c=a[Y0:Y0+S,X0:X0+S]; c=cv2.resize(c,(diam,diam),interpolation=cv2.INTER_AREA if S>diam else cv2.INTER_CUBIC)
+    c=Image.fromarray(cv2.cvtColor(c,cv2.COLOR_BGR2RGB))
     m=Image.new("L",(diam,diam),0); ImageDraw.Draw(m).ellipse((0,0,diam,diam),fill=255)
     o=Image.new("RGBA",(diam,diam),(0,0,0,0)); o.paste(c,(0,0),m); return o
 def pcirc1(im,diam,cx,cy,rw,k):
@@ -131,15 +156,74 @@ def foot(im,white,handle=False):
     if handle:
         h="@conecta.acigra"; f=F(25,"sb"); d.text((W-80-d.textlength(h,font=f),H-102),h,font=f,fill=(TEALW if white else N_SUB))
 
+def NF(sz):
+    _d=ImageDraw.Draw(Image.new("RGB",(10,10)))
+    while sz>24 and _d.textlength(CFG["nome"],font=F(sz,"eb"))>W-216: sz-=1
+    return F(sz,"eb")
 NAME=CFG["nome"]; SUBROLE=CFG.get("sub","Nucleada do Conecta")
 Q=CFG.get("perguntas",["Como você está preparando sua empresa para *2027?*","Quais serão suas principais prioridades para *2027?*","Que ações você já coloca em prática a partir de *janeiro?*"])
 A=CFG["respostas"]
 CLOSE=CFG["fecho"]
+def fix_quotes(t):
+    # aspas e pontuação final seguem a cor da palavra vizinha
+    b=t.strip()
+    if b.endswith(".*”*") and b.count("*")%2==1: b=b[:-4]+"*.*”*"
+    for a in ("*“*","“"):
+        if b.startswith(a): b=b[len(a):]; break
+    for a in ("*”*","”"):
+        if b.endswith(a): b=b[:-len(a)]; break
+    b="*“"+b[1:] if b.startswith("*") else "“"+b
+    if b.endswith("*"): b=b[:-1]+"”*"
+    elif len(b)>1 and b[-2]=="*" and b[-1] in ".!?": b=b[:-2]+b[-1]+"”*"
+    else: b=b+"”"
+    if b.count("*")%2: b=b+"*"
+    return b
+CLOSE=fix_quotes(CLOSE)
+import re as _re
+def punct_in(t): return _re.sub(r'\*([.,;:!?]+)', r'\1*', t)
+CLOSE=punct_in(CLOSE); A=[punct_in(a) for a in A]
 
+import re as _re2
+_dd=ImageDraw.Draw(Image.new("RGB",(10,10)))
+PFS=42; PMAX=H-380
+def _fits(t,fs=PFS): return paras_h(_dd,t,F(fs,"sb"),W-170,int(fs*1.34),int(fs*0.62))<=PMAX
+def _bal(chunks):
+    out=[]; carry=False
+    for c in chunks:
+        c=("*" if carry else "")+c
+        carry=c.count("*")%2==1
+        if carry: c=c+"*"
+        out.append(c.replace("**",""))
+    return out
+def paginate(text):
+    units=[]
+    for p in text.split("\n"):
+        if _fits(p): units.append((p,True)); continue
+        ss=_re2.split(r'(?<=[.!?:])\*?\s+', p)
+        # reconstrói preservando marcação
+        parts=[]; rest=p
+        for sseg in _re2.finditer(r'.*?[.!?:]\*?(?=\s|$)|.+$', p):
+            seg=sseg.group(0).strip()
+            if seg: parts.append(seg)
+        parts=_bal(parts)
+        cur=""
+        for sg in parts:
+            tr=(cur+" "+sg).strip()
+            if cur and not _fits(tr): units.append((cur,False)); cur=sg
+            else: cur=tr
+        if cur: units.append((cur,True))
+    pages=[]; cur=""
+    for u,_ in units:
+        tr=(cur+"\n"+u) if cur else u
+        if cur and not _fits(tr): pages.append(cur); cur=u
+        else: cur=tr
+    if cur: pages.append(cur)
+    return pages
+AP=[paginate(a) for a in A]
 slides=[("q",0,True)]
 for qi in range(3):
     if qi>0: slides.append(("q",qi,False))
-    slides.append(("a",qi))
+    for k,pg in enumerate(AP[qi]): slides.append(("a",qi,k,pg))
 slides.append(("close",))
 slides.append(("cta",))
 def save(im,i): im.convert("RGB").save(OUT+f"/slide{i+1:02d}.png",quality=94)
@@ -153,7 +237,11 @@ def qfont(d,text,maxw,hi=70,lo=52):
 for i,s in enumerate(slides):
     TEMA=CFG.get("tema","navy")
     teal=(TEMA=="teal" and s[0]=="q")
-    white=(i%2==0) if TEMA=="claro" else (i%2==1)
+    CL=(TEMA=="claro")
+    if s[0]=="q": white=CL
+    elif s[0]=="a": white=(not CL) or (s[2]%2==1)
+    elif s[0]=="close": white=CL
+    else: white=not CL
     TX=B_TX if white else N_TX; SUB=B_SUB if white else N_SUB; MUT=B_MUT if white else N_MUT; TL=TEALW if white else TEAL
     RING=TEAL; RING_PH=TEAL; ARW=TEAL
     if teal:
@@ -170,7 +258,7 @@ for i,s in enumerate(slides):
             top=(H-grp)//2-74
             pcirc(im,300,W/2,top+150)
             yn=top+300+44
-            ctext(d,W/2,yn,NAME,F(44,"eb"),TX)
+            ctext(d,W/2,yn,NAME,NF(44),TX)
             ctext(d,W/2,yn+56,SUBROLE,F(27,"sb"),TL)
             qy=yn+56+172
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
@@ -186,28 +274,30 @@ for i,s in enumerate(slides):
             mw,nl=qbox(d,QT,qf,maxw,lh)
             circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+80,nl*lh/2+98,RING)
             y=qy+hh+110
-            ctext(d,W/2,y,NAME,F(44,"eb"),TX)
+            ctext(d,W/2,y,NAME,NF(44),TX)
             ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
             swipe(d,W/2,H-150,MUT)
         save(im,i); continue
     if s[0]=="a":
-        qi=s[1]
-        for fs in range(45,33,-1):
+        qi=s[1]; TXT=s[3]
+        for fs in range(45,PFS-1,-1):
             af=F(fs,"sb"); lh=int(fs*1.34); pgap=int(fs*0.62)
-            htot=paras_h(d,A[qi],af,W-170,lh,pgap)
-            if htot<=H-300: break
+            htot=paras_h(d,TXT,af,W-170,lh,pgap)
+            if htot<=PMAX: break
         y=max(200,(H-htot)//2-10)
-        d.text((78,y-90),"“",font=F(100,"eb"),fill=TL)
-        draw_paras(d,85,y,A[qi],af,W-170,lh,TX,TL,pgap)
+        if s[2]==0: d.text((78,y-90),"“",font=F(100,"eb"),fill=TL)
+        draw_paras(d,85,y,TXT,af,W-170,lh,TX,TL,pgap)
         save(im,i); continue
     if s[0]=="close":
         # penúltimo: frase da pessoa + foto + nome, grupo centralizado
-        f=F(64,"eb"); maxw=W-200; lh=82; hh=rich_h(d,CLOSE,f,maxw,lh)
+        for cfs in range(64,43,-2):
+            f=F(cfs,"eb"); maxw=W-200; lh=int(cfs*1.28); hh=rich_h(d,CLOSE,f,maxw,lh)
+            if hh<=lh*6: break
         grp=hh+70+200+40+44+54
         y=(H-grp)//2
         draw_rich(d,0,y,CLOSE,f,maxw,lh,TX,TL,center=True); y+=hh+70
         pcirc(im,200,W/2,y+100,rw=7); y+=200+40
-        ctext(d,W/2,y,NAME,F(42,"eb"),TX); ctext(d,W/2,y+56,SUBROLE,F(28,"sb"),TL)
+        ctext(d,W/2,y,NAME,NF(42),TX); ctext(d,W/2,y+56,SUBROLE,F(28,"sb"),TL)
         save(im,i); continue
     # último: pergunta para a pessoa + convite para comentar
     CTA="E você, como está preparando a sua empresa para *2027?*"

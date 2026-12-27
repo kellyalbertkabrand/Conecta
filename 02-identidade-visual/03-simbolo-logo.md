@@ -44,3 +44,8 @@ rodapé de alguns cards (ex.: o selo do card com foto no modo claro).
 - Turquesa como fundo → símbolo **navy** (contraste).
 - Manter o símbolo **centralizado** e com respiro; não distorcer (usa
   `object-fit: contain`).
+
+## Atenção: wordmark com a base cortada
+
+Os arquivos `conecta-wordmark*.png` desta pasta (e os "Logo Conecta" em `midia/logos/`) têm a base das letras C, O e C cortada: falta o fim da curva embaixo.
+A versão completa, recortada do arquivo oficial do Drive "logo conecta branco com fundo transparente.png", está em `conecta-wordmark-branco-completo.png`. Use esta versão em fundo escuro até existirem as versões completas em navy e turquesa.
