@@ -1,6 +1,20 @@
 # Retrospectiva Conecta 2026 (horizontal)
 
-**Versão atual: v4** · `retrospectiva-conecta-2026-v4.mp4` · 2min30s
+**Versão atual: v5** · `retrospectiva-conecta-2026-v5.mp4` · 2min44s
+
+## v5
+
+- **CEO de Si Mesmo** ganhou 14 s de material novo, depois das cenas que já
+  existiam e antes do card 09 (fontes em `insercoes/ceo-de-si-mesmo/`, trecho
+  montado em `ceo_extra.mp4`):
+  1. 5 s · foto selfie | vídeo da corrida | foto na frente da ACIGRA
+  2. 5 s · foto do grupo Sunset Wellness | vídeo do buffet | selfie do evento
+  3. 4 s · foto com as sacolas Sunset Wellness | selfie na academia
+  Mesmo estilo do resto: painéis verticais lado a lado, estourados (cover-crop).
+- "EVENTOS EXTERNOS" gravado sobre o mosaico de fotos também foi apagado: o
+  título aparece só no card 07. "MARCAS E LÍDERES" continua.
+- `scripts/montar.py` reescrito: `python3 montar.py <pasta de trabalho> <pasta do mp4 v1> <saida.mp4>`.
+  A pasta de trabalho precisa ter `cards_v2/` (os PNGs de `cards/`) e `ceo_extra.mp4`.
 
 ## v4 (ajustes pedidos pela Kelly)
 
