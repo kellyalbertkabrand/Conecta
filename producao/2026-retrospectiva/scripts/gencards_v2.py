@@ -19,7 +19,7 @@ def bg():
 WM=Image.open(LOGO).convert("RGBA"); WM=WM.crop(WM.getbbox()); ww=230; WM=WM.resize((ww,int(WM.height*ww/WM.width)),Image.LANCZOS)
 a=np.asarray(WM).copy(); a[:,:,3]=(a[:,:,3]*0.85).astype(np.uint8); WM=Image.fromarray(a,"RGBA")
 def wordmark(im): im.alpha_composite(WM,(W//2-WM.width//2,H-70-WM.height))
-def runs(text,lw="l",kw="eb",lc=WHITE,kc=TURQ):
+def runs(text,lw="l",kw="eb",lc=WHITE,kc=WHITE):
     # *palavra* -> negrito turquesa
     out=[]
     for i,p in enumerate(re.split(r"\*",text)):
@@ -43,7 +43,7 @@ def atividades():
     tag(d,330,"RETROSPECTIVA")
     rich(d,470,"Atividades do *Conecta*",92)
     center(d,690,"2026",Ft(190,"100"),TURQ)
-    wordmark(im); save(im,"atividades")
+    save(im,"atividades")
 def title_card(n,num,title,sub=None):
     im=bg(); d=ImageDraw.Draw(im)
     center(d,400,num,Ft(200,"100"),TURQ)
@@ -51,7 +51,7 @@ def title_card(n,num,title,sub=None):
     while rich(ImageDraw.Draw(Image.new("RGB",(1,1))),0,title,size)>W-260: size-=4
     rich(d,560,title,size); line(d,612)
     if sub: center(d,688,sub,Ft(38,"l"),SOFT)
-    wordmark(im); save(im,n)
+    save(im,n)
 def list_card(n,t,items,size=46,lh=82):
     # "Rotulo · descricao": rotulo em turquesa (regra da Lista do manual)
     im=bg(); d=ImageDraw.Draw(im)
@@ -78,7 +78,7 @@ title_card("c10","10","*Sensibilização*")
 title_card("c29","29","Pitch de *Trajetória*","29 participantes · 29 histórias")
 list_card("reuniao","AS TRILHAS",["Trilha *Comunicar*","Trilha *Conectar*","Trilha *Capacitar*","*Coordenação*","Reunião *Geral*"])
 im=bg(); d=ImageDraw.Draw(im); tag(d,430,"LIVRO DA NOSSA NUCLEADA"); line(d,464)
-rich(d,600,"Kelly *Albert*",96); wordmark(im); save(im,"ckelly")
+rich(d,600,"Kelly *Albert*",96); save(im,"ckelly")
 list_card("cpainel","EVENTOS EXTERNOS",["Painel da Mulher · 13/03","Rodada de Negócios ACIGRA · 23/04","Café com Negócios ACIGRA · 16/07","Almoço dos 98 anos · ACIGRA"])
 list_card("cmercopar","EVENTOS EXTERNOS",["Mercopar · 21/10","Marcas e Líderes · 4 premiados","Lab Experiências de Moda · Sindilojas"])
 list_card("caplist","CAPACITAÇÕES INTERNAS",["Reforma Tributária · Irajá","Comunicação e Oratória · Vox2You","Gestão Financeira · ComLucro","Imagem Pessoal · Aline Dutra","Clareza na Era da IA · KA + Witu","NR1 Riscos Psicossociais · Painel"],size=42,lh=72)

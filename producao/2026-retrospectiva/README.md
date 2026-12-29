@@ -1,4 +1,19 @@
-# Retrospectiva Conecta 2026 · v2 (horizontal, alinhada ao manual)
+# Retrospectiva Conecta 2026 (horizontal)
+
+**Versão atual: v3** · `retrospectiva-conecta-2026-v3.mp4` · 2min39s
+
+## v3 (ajustes pedidos pela Kelly)
+
+- Cards mais curtos: títulos com **2,5 s** e listas com **4 s** (antes 6 s). A
+  regra antiga de "mínimo 6 s por card" deixa de valer para este vídeo.
+- Frase do título **toda em branco**: a palavra-chave continua em negrito, mas em
+  **branco** (não turquesa). Vale também para o rótulo das listas. Número e
+  tags seguem em turquesa.
+- **Sem o logo CONECTA nos cards de título** (abertura "Atividades", numerados e
+  Kelly Albert). As listas mantêm o wordmark no rodapé.
+- Escolha específica deste vídeo; o manual da marca não muda.
+
+## v2
 
 Vídeo: `retrospectiva-conecta-2026-v2.mp4` · 1920×1080 · 30 fps · 3min32s · sem áudio.
 
