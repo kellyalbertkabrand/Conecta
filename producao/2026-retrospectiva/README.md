@@ -1,6 +1,18 @@
 # Retrospectiva Conecta 2026 (horizontal)
 
-**Versão atual: v3** · `retrospectiva-conecta-2026-v3.mp4` · 2min39s
+**Versão atual: v4** · `retrospectiva-conecta-2026-v4.mp4` · 2min30s
+
+## v4 (ajustes pedidos pela Kelly)
+
+- Tirados os cards "Atividades do Conecta 2026" e "As trilhas" (lista das reuniões).
+- "Visitas 1:1" aparece só no card 02: o título gravado na cena de fotos foi
+  apagado (`delogo` na cena, ver `EXTRA` em `scripts/montar.py`).
+- Card 05 junta tudo numa tela: Divulgação do **livro** + "Livro da nossa
+  nucleada **Kelly Albert**". O card separado da Kelly saiu.
+- "Eventos externos" aparece só no card 07: as duas listas de eventos ficaram
+  sem a tag.
+- Os cards removidos ficam definidos em `REMOVER` (`scripts/montar.py`). Os PNGs
+  continuam em `cards/` caso precisem voltar.
 
 ## v3 (ajustes pedidos pela Kelly)
 

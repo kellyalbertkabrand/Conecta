@@ -50,12 +50,12 @@ def title_card(n,num,title,sub=None):
     size=84
     while rich(ImageDraw.Draw(Image.new("RGB",(1,1))),0,title,size)>W-260: size-=4
     rich(d,560,title,size); line(d,612)
-    if sub: center(d,688,sub,Ft(38,"l"),SOFT)
+    if sub: rich(d,688,sub,40,lc=SOFT,kw="sb")
     save(im,n)
-def list_card(n,t,items,size=46,lh=82):
+def list_card(n,t,items,size=46,lh=82,tag_on=True):
     # "Rotulo · descricao": rotulo em turquesa (regra da Lista do manual)
     im=bg(); d=ImageDraw.Draw(im)
-    tag(d,250,t); line(d,284)
+    if tag_on: tag(d,250,t); line(d,284)
     y=H/2-(lh*len(items))/2+70
     for it in items:
         if " · " in it:
@@ -69,7 +69,7 @@ title_card("c01","01","Reuniões de *alinhamento*")
 title_card("c02","02","Visitas *1:1*")
 title_card("c03","03","Visitas *técnicas*","9 realizadas")
 title_card("c04","04","Pitch do *livro*","25 títulos")
-title_card("c05","05","Divulgação do *livro*")
+title_card("c05","05","Divulgação do *livro*","Livro da nossa nucleada *Kelly Albert*")
 title_card("c06","06","Exercício de *pitch filmado*")
 title_card("c07","07","Eventos *externos*")
 title_card("c08","08","CEO de *si mesmo*")
@@ -79,7 +79,7 @@ title_card("c29","29","Pitch de *Trajetória*","29 participantes · 29 história
 list_card("reuniao","AS TRILHAS",["Trilha *Comunicar*","Trilha *Conectar*","Trilha *Capacitar*","*Coordenação*","Reunião *Geral*"])
 im=bg(); d=ImageDraw.Draw(im); tag(d,430,"LIVRO DA NOSSA NUCLEADA"); line(d,464)
 rich(d,600,"Kelly *Albert*",96); save(im,"ckelly")
-list_card("cpainel","EVENTOS EXTERNOS",["Painel da Mulher · 13/03","Rodada de Negócios ACIGRA · 23/04","Café com Negócios ACIGRA · 16/07","Almoço dos 98 anos · ACIGRA"])
-list_card("cmercopar","EVENTOS EXTERNOS",["Mercopar · 21/10","Marcas e Líderes · 4 premiados","Lab Experiências de Moda · Sindilojas"])
+list_card("cpainel","EVENTOS EXTERNOS",["Painel da Mulher · 13/03","Rodada de Negócios ACIGRA · 23/04","Café com Negócios ACIGRA · 16/07","Almoço dos 98 anos · ACIGRA"],tag_on=False)
+list_card("cmercopar","EVENTOS EXTERNOS",["Mercopar · 21/10","Marcas e Líderes · 4 premiados","Lab Experiências de Moda · Sindilojas"],tag_on=False)
 list_card("caplist","CAPACITAÇÕES INTERNAS",["Reforma Tributária · Irajá","Comunicação e Oratória · Vox2You","Gestão Financeira · ComLucro","Imagem Pessoal · Aline Dutra","Clareza na Era da IA · KA + Witu","NR1 Riscos Psicossociais · Painel"],size=42,lh=72)
 print("ok")
