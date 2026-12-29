@@ -1,6 +1,19 @@
 # Retrospectiva Conecta 2026 (horizontal)
 
-**Versão atual: v5** · `retrospectiva-conecta-2026-v5.mp4` · 2min44s
+**Versão atual: v6** · `retrospectiva-conecta-2026-v6.mp4` · 2min57s
+
+## v6
+
+- **Rap do Conecta** entra como penúltimo evento, depois de Pitch de Trajetória e
+  antes da frase final: card "Rap do **Conecta**" (sem número, 2,5 s) + 3 telas de
+  3,5 s com duas cenas diferentes lado a lado (`insercoes/rap-do-conecta/rap_extra.mp4`):
+  1. Grazi no palco | plateia
+  2. palestrante do painel | pista com as luzes
+  3. brinde "Entre brindes e ideias" | foto do grupo no Beck Pub (quadro congelado
+     do vídeo, porque a foto dura só 2 s no original)
+  Fonte: `RAP_Conecta.mp4` (540×960, 3min33s), enviado pela Kelly; não versionado aqui.
+- **Próximo:** a **Confraternização do Conecta** será o último evento, logo depois
+  do Rap e antes da frase final (usar `DEPOIS` em `scripts/montar.py`).
 
 ## v5
 
