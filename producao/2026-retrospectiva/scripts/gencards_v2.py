@@ -47,9 +47,9 @@ def atividades():
 def title_card(n,num,title,sub=None):
     im=bg(); d=ImageDraw.Draw(im)
     if num: center(d,400,num,Ft(200,"100"),TURQ)
-    size=84
-    while rich(ImageDraw.Draw(Image.new("RGB",(1,1))),0,title,size)>W-260: size-=4
-    rich(d,560,title,size); line(d,612)
+    title=title.upper(); size=80
+    while rich(ImageDraw.Draw(Image.new("RGB",(1,1))),0,title,size,lw="b")>W-260: size-=4
+    rich(d,560,title,size,lw="b"); line(d,612)
     if sub: rich(d,688,sub,40,lc=SOFT,kw="sb")
     save(im,n)
 def list_card(n,t,items,size=46,lh=82,tag_on=True):
@@ -75,7 +75,7 @@ title_card("c07","07","Eventos *externos*")
 title_card("c08","08","CEO de *si mesmo*")
 title_card("c09","09","Capacitações *internas*")
 title_card("c10","10","*Sensibilização*")
-title_card("rap",None,"Rap do *Conecta*")
+title_card("rap",None,"Happy *Conecta*")
 title_card("conf",None,"*Confraternização*")
 title_card("c29","29","Pitch de *Trajetória*","29 participantes · 29 histórias")
 list_card("reuniao","AS TRILHAS",["Trilha *Comunicar*","Trilha *Conectar*","Trilha *Capacitar*","*Coordenação*","Reunião *Geral*"])

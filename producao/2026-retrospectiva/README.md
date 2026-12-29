@@ -1,6 +1,16 @@
 # Retrospectiva Conecta 2026 (horizontal)
 
-**Versão atual: v7** · `retrospectiva-conecta-2026-v7.mp4` · 3min24s
+**Versão atual: v8** · `retrospectiva-conecta-2026-v8.mp4` · 3min23s
+
+## v8
+
+- Todos os títulos dos cards em **CAIXA ALTA e bold** (Sora Bold; a palavra-chave
+  segue em ExtraBold). Ex.: CEO DE SI MESMO, PITCH DE TRAJETÓRIA. Subtítulos,
+  listas e tags não mudaram.
+- "Rap do Conecta" passou a se chamar **HAPPY CONECTA** (o arquivo do card segue `cards/rap.png`).
+- Eventos externos aparecia 2 vezes: no v1, a tela antiga "07 EVENTOS EXTERNOS"
+  fica até 122,5 s fundindo com o mosaico. Agora o v1 volta só em 122,5 s
+  (`SPAN["c07"]=6.6` em `scripts/montar.py`) e sobra apenas o card novo.
 
 ## v7
 
@@ -17,7 +27,7 @@
 
 ## v6
 
-- **Rap do Conecta** entra como penúltimo evento, depois de Pitch de Trajetória e
+- **Rap do Conecta** (na v8 renomeado para Happy Conecta) entra como penúltimo evento, depois de Pitch de Trajetória e
   antes da frase final: card "Rap do **Conecta**" (sem número, 2,5 s) + 3 telas de
   3,5 s com duas cenas diferentes lado a lado (`insercoes/rap-do-conecta/rap_extra.mp4`):
   1. Grazi no palco | plateia
