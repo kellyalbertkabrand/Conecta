@@ -1,6 +1,13 @@
 # Retrospectiva Conecta 2026 (horizontal)
 
-**Versão atual: v9** · `retrospectiva-conecta-2026-v9.mp4` · 3min28s
+**Versão atual: v10** · `retrospectiva-conecta-2026-v10.mp4` · 3min30s
+
+## v10
+
+- Na última cena, abaixo do logo CONECTA 2026: "Que venha **2027**!" (Sora Light
+  branca, 2027 em ExtraBold). Entra com fade 1,8 s depois do início da animação
+  final, e a cena final fica 1,5 s a mais para dar tempo de ler.
+- Passo extra depois do `montar.py`: `python3 scripts/finalizar.py <fonts> <video montado> <saida.mp4>`.
 
 ## v9
 
