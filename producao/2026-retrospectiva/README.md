@@ -1,6 +1,19 @@
 # Retrospectiva Conecta 2026 (horizontal)
 
-**Versão atual: v6** · `retrospectiva-conecta-2026-v6.mp4` · 2min57s
+**Versão atual: v7** · `retrospectiva-conecta-2026-v7.mp4` · 3min24s
+
+## v7
+
+- **Confraternização** é o último evento: depois do Rap e antes da frase final.
+  Card "**Confraternização**" (2,5 s) + 24 s de cenas (`insercoes/confraternizacao/conf_extra.mp4`):
+  1. 4 s · taças Conecta | vídeo das nucleadas brindando (câmera lenta) | foto com o presente
+  2. 4 s · foto das premiadas com os troféus | vídeo do brinde
+  3. 4 s · vídeo do karaokê | foto das seis nucleadas
+  4. 4 s · foto dos homens do núcleo | vídeo do salão
+  5. 8 s · **fechamento**: vídeo do brinde geral | **último vídeo (pista cantando)** no
+     centro | foto oficial do grupo com os troféus
+- Ordem final: … 29 Pitch de Trajetória · Rap do Conecta · Confraternização ·
+  frase "2026 foi feito de conexões que viraram histórias." · logo CONECTA 2026.
 
 ## v6
 
@@ -12,8 +25,6 @@
   3. brinde "Entre brindes e ideias" | foto do grupo no Beck Pub (quadro congelado
      do vídeo, porque a foto dura só 2 s no original)
   Fonte: `RAP_Conecta.mp4` (540×960, 3min33s), enviado pela Kelly; não versionado aqui.
-- **Próximo:** a **Confraternização do Conecta** será o último evento, logo depois
-  do Rap e antes da frase final (usar `DEPOIS` em `scripts/montar.py`).
 
 ## v5
 
