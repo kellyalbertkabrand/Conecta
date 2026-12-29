@@ -1,6 +1,17 @@
 # Retrospectiva Conecta 2026 (horizontal)
 
-**Versão atual: v8** · `retrospectiva-conecta-2026-v8.mp4` · 3min23s
+**Versão atual: v9** · `retrospectiva-conecta-2026-v9.mp4` · 3min28s
+
+## v9
+
+- **Pitch do Livro:** +3,5 s no fim da seção, antes do card 05: duas fotos lado a
+  lado (nucleada lendo "DNA do Negócio e da Vida" | "O Cavaleiro Preso na Armadura").
+- **Visitas 1:1:** +4 s no fim da seção, antes do card 03: três fotos na Clínica
+  Juliana Kerbes, lado a lado.
+- Restos de cards antigos: no v1, os cards 02, 04, 07, 09 e 29 fundem com a cena
+  seguinte por 0,5 a 0,6 s, e a tela antiga aparecia depois do card novo. Agora o
+  v1 é retomado depois dessa transição (`SPAN` em `scripts/montar.py`). Conferido
+  quadro a quadro depois de cada card.
 
 ## v8
 

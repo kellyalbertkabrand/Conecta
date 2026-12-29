@@ -9,11 +9,13 @@ starts={"atividades":4.5,"c01":10.5,"reuniao":16.5,"c02":29.6,"c03":50.1,"c04":6
 REMOVER={"atividades","reuniao","ckelly"}            # v4: cards tirados
 LISTAS={"cpainel","cmercopar","caplist"}
 def dur(n): return 4.0 if n in LISTAS else 2.5       # v3: titulo 2,5 s; lista 4 s
-EXTRA={35.6:",delogo=x=740:y=78:w=440:h=104",                       # v4: apaga "VISITAS 1:1" gravado na cena
+EXTRA={36.2:",delogo=x=740:y=78:w=440:h=104",                       # v4: apaga "VISITAS 1:1" gravado na cena
        122.5:",delogo=x=590:y=78:w=740:h=104:enable='lt(t,1.9)'"}  # v5: apaga "EVENTOS EXTERNOS" gravado (fica so o card 07)
-SPAN={"rap":0.0,"conf":0.0,"c07":6.6}  # v8: c07 do v1 funde com o mosaico ate 122,5 s                                     # tempo que o card ocupava no v1 (padrao 6,0 s)
+SPAN={"rap":0.0,"conf":0.0,"c02":6.6,"c04":6.5,"c07":6.6,"c09":6.5,"c29":6.5}  # v9: pula a transicao do card antigo para a cena  # v8: c07 do v1 funde com o mosaico ate 122,5 s                                     # tempo que o card ocupava no v1 (padrao 6,0 s)
 DEPOIS={"rap":f"{S}/rap_extra.mp4","conf":f"{S}/conf_extra.mp4"}  # v7: confraternizacao e o ultimo evento                  # v6: cenas do Rap do Conecta, depois do card
-INSERIR={"c09":f"{S}/ceo_extra.mp4"}                 # v5: CEO de Si Mesmo (corrida, Sunset Wellness, academia), entra antes do card 09
+INSERIR={"c09":f"{S}/ceo_extra.mp4",
+         "c03":f"{S}/um_extra.mp4",      # v9: fotos da clinica no fim das Visitas 1:1
+         "c05":f"{S}/livro_extra.mp4"}   # v9: 2 fotos no fim do Pitch do Livro                 # v5: CEO de Si Mesmo (corrida, Sunset Wellness, academia), entra antes do card 09
 inputs=["-i",f"{F}/Retrospectiva_Conecta_2026.mp4"]; nin=1
 def add(*a):
     global nin; inputs.extend(a); nin+=1; return nin-1
