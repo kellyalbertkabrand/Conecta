@@ -12,3 +12,10 @@ Ajustes pedidos pela Kelly:
 
 Gerar de novo: `python3 scripts/card.py <fonts Sora> assets/logo producao/2026-retrospectiva/capa/fotos/tacas.jpg producao/2026-reveillon`.
 Legenda: `legenda.md`.
+
+## Versão animada
+
+`card-ano-novo-2027.mp4`: 1080x1350, 8 s, 30 fps, sem áudio. Zoom lento na foto
+das taças, fogos em turquesa e branco (cores da marca) e textos entrando em
+sequência: título, texto, assinatura e logo. Termina igual ao card estático.
+Gerar de novo: `python3 scripts/video.py <fonts Sora> assets/logo producao/2026-retrospectiva/capa/fotos/tacas.jpg producao/2026-reveillon/card-ano-novo-2027.mp4`.
