@@ -1,15 +1,14 @@
-# Card de Réveillon · Conecta 2026/2027
+# Card de Ano Novo · Conecta 2026/2027
 
-Post de feed (1080x1350) para 31/12, no padrão do manual: navy, turquesa como
-acento, Sora, "2027" em negrito turquesa, assinatura e logos
-oficiais em PNG.
+`card-ano-novo-2027.png`: post de feed (1080x1350) para 31/12, aprovado na versão
+com a foto das taças do Conecta (confraternização). Padrão do manual: navy,
+turquesa como acento, Sora, logos oficiais em PNG. Sem a palavra "Réveillon".
 
-- `reveillon-opcao-1-tipografica.png`: só tipografia, símbolo no topo e brilho
-  turquesa ao fundo.
-- `reveillon-opcao-2-tacas.png`: foto das taças do Conecta (confraternização) no topo.
-- Gerar de novo: `python3 scripts/card.py <fonts Sora> assets/logo producao/2026-retrospectiva/capa/fotos/tacas.jpg producao/2026-reveillon`.
-- Legenda: `legenda.md`.
+Ajustes pedidos pela Kelly:
+- Foto enquadrada para o logo da taça de cima aparecer inteiro.
+- "Que venha" em Sora Bold branco e "2027" em ExtraBold turquesa.
+- Texto de apoio mais alto e maior (Light 37).
+- Assinatura em 2 linhas e maior (Light 30).
 
-Sequência do feed: se a retrospectiva sair antes com capa de foto, qualquer uma
-das opções funciona. Se o post anterior tiver fundo navy, prefira a opção 2,
-para não ficar com 2 cards navy seguidos.
+Gerar de novo: `python3 scripts/card.py <fonts Sora> assets/logo producao/2026-retrospectiva/capa/fotos/tacas.jpg producao/2026-reveillon`.
+Legenda: `legenda.md`.

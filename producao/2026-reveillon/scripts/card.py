@@ -26,26 +26,16 @@ def radial(w,h,cx,cy,r,cor,forca):
     g=g.resize((w,h)); base=Image.new("RGB",(w,h),NAVY); base.paste(Image.new("RGB",(w,h),cor),(0,0),g); return base
 TEXTO=["Obrigado por cada conexão em 2026.","Que o novo ano traga mais desenvolvimento,","confiança e negócios que crescem juntos."]
 
-# Opção 1 · tipográfica: brilho turquesa ao fundo
-b=radial(W,H,W/2,600,760,(0,110,120),0.6); d=ImageDraw.Draw(b)
-logo(b,"conecta-simbolo-branco.png",110,250)
-center(d,560,"Que venha",F("Light",104),WHITE)
-center(d,690,"2027",F("Bold",150),TURQ)
-d.line([(W/2-40,770),(W/2+40,770)],fill=TURQ,width=3)
-for i,t in enumerate(TEXTO): center(d,860+i*50,t,F("Light",32),SOFT)
-center(d,1095,"Pessoas que fortalecem pessoas. Negócios que crescem juntos.",F("Light",24),SOFT)
-logo(b,"conecta-wordmark-branco.png",230,1170)
-b.save(f"{OUT}/reveillon-opcao-1-tipografica.png")
-
-# Opção 2 · foto das taças do Conecta, texto embaixo
+# Card final · foto das taças do Conecta, texto embaixo
 b=Image.new("RGB",(W,H),NAVY); ph=Image.open(FOTO).convert("RGB")
-r=W/ph.width; ph=ph.resize((W,round(ph.height*r)),Image.LANCZOS); y0=int((ph.height-760)*0.45); b.paste(ph.crop((0,y0,W,y0+760)),(0,0))
+r=W/ph.width; ph=ph.resize((W,round(ph.height*r)),Image.LANCZOS); y0=int((ph.height-800)*0.12); b.paste(ph.crop((0,y0,W,y0+800)),(0,0))   # 0.12: logo da taça de cima inteiro
 g=Image.new("L",(1,H))
-for y in range(H): g.putpixel((0,y),int(255*min(1,max(0,(y-380)/370))**1.3))
+for y in range(H): g.putpixel((0,y),int(255*min(1,max(0,(y-440)/360))**1.3))
 b.paste(Image.new("RGB",(W,H),NAVY),(0,0),g.resize((W,H))); d=ImageDraw.Draw(b)
-runs(d,830,[("Que venha ",F("Light",86),WHITE),("2027",F("Bold",100),TURQ)])
-d.line([(W/2-40,885),(W/2+40,885)],fill=TURQ,width=3)
-for i,t in enumerate(TEXTO): center(d,965+i*50,t,F("Light",32),SOFT)
-center(d,1165,"Pessoas que fortalecem pessoas. Negócios que crescem juntos.",F("Light",24),SOFT)
-logo(b,"conecta-wordmark-branco.png",230,1215)
-b.save(f"{OUT}/reveillon-opcao-2-tacas.png"); print("ok")
+runs(d,840,[("Que venha ",F("Bold",86),WHITE),("2027",F("ExtraBold",100),TURQ)])
+d.line([(W/2-40,895),(W/2+40,895)],fill=TURQ,width=3)
+for i,t in enumerate(TEXTO): center(d,960+i*54,t,F("Light",37),SOFT)
+center(d,1150,"Pessoas que fortalecem pessoas.",F("Light",30),SOFT)
+center(d,1192,"Negócios que crescem juntos.",F("Light",30),SOFT)
+logo(b,"conecta-wordmark-branco.png",230,1240)
+b.save(f"{OUT}/card-ano-novo-2027.png"); print("ok")
