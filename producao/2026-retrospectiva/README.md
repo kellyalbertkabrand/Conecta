@@ -12,6 +12,15 @@ oficial em PNG). Foto: o grupo na confraternização.
 - `capa-feed-1080x1350.png` e `capa-horizontal-1920x1080.png` (YouTube/LinkedIn).
 - Gerar de novo: `python3 scripts/capa.py <fonts Sora> insercoes/confraternizacao/f1.jpg assets/logo/conecta-wordmark-branco.png capa`.
 
+### Opções de capa do Reels (1080x1920)
+
+`capa/opcoes/`, com as fotos do brinde em `capa/fotos/` (capturas de tela, sem as
+faixas pretas). Gerar de novo: `python3 scripts/capa_opcoes.py <fonts Sora> capa/fotos assets/logo/conecta-wordmark-branco.png capa/opcoes`.
+1. Taças do Conecta em tela cheia, texto embaixo.
+2. Brinde do grupo em tela cheia, texto embaixo.
+3. Brinde com o título em cima, foto ocupando o centro.
+4. Díptico: taças e brinde lado a lado.
+
 ## v10
 
 - Na última cena, abaixo do logo CONECTA 2026: "Que venha **2027**!" (Sora Light
