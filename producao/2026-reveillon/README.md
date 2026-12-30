@@ -15,7 +15,12 @@ Legenda: `legenda.md`.
 
 ## Versão animada
 
-`card-ano-novo-2027.mp4`: 1080x1350, 8 s, 30 fps, sem áudio. Zoom lento na foto
-das taças, fogos em turquesa e branco (cores da marca) e textos entrando em
-sequência: título, texto, assinatura e logo. Termina igual ao card estático.
+`card-ano-novo-2027.mp4`: 1080x1350, 10 s, 30 fps, sem áudio, em loop contínuo
+(o fim emenda no começo, então os fogos ficam rodando quando o Instagram repete).
+- Texto e foto fixos do começo ao fim, para dar tempo de ler.
+- Só os fogos se movem: estouros coloridos e em chuva (rastros longos que caem
+  cintilando), que somem antes de chegar ao texto. Foto levemente escurecida
+  (clima de noite) para os fogos aparecerem.
+- Fogos coloridos a pedido da Kelly (dourado, rosa, roxo, verde, laranja, azul e
+  turquesa). Exceção só desta peça: o manual pede turquesa como acento único.
 Gerar de novo: `python3 scripts/video.py <fonts Sora> assets/logo producao/2026-retrospectiva/capa/fotos/tacas.jpg producao/2026-reveillon/card-ano-novo-2027.mp4`.
