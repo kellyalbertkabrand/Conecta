@@ -2,6 +2,16 @@
 
 **Versão atual: v10** · `retrospectiva-conecta-2026-v10.mp4` · 3min30s
 
+## Capa
+
+`capa/`: capa do post em 3 formatos, no padrão do manual (navy, título leve com
+**histórias** em negrito turquesa, tag RETROSPECTIVA 2026, assinatura e wordmark
+oficial em PNG). Foto: o grupo na confraternização.
+- `capa-reels-1080x1920.png`: capa do Reels; o texto fica dentro da área que o
+  grid mostra (1080x1350, y 285 a 1635).
+- `capa-feed-1080x1350.png` e `capa-horizontal-1920x1080.png` (YouTube/LinkedIn).
+- Gerar de novo: `python3 scripts/capa.py <fonts Sora> insercoes/confraternizacao/f1.jpg assets/logo/conecta-wordmark-branco.png capa`.
+
 ## v10
 
 - Na última cena, abaixo do logo CONECTA 2026: "Que venha **2027**!" (Sora Light
