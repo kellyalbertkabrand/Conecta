@@ -28,9 +28,9 @@ TEXTO=["Obrigado por cada conexão em 2026.","Que o novo ano traga mais desenvol
 
 # Card final · foto das taças do Conecta, texto embaixo
 b=Image.new("RGB",(W,H),NAVY); ph=Image.open(FOTO).convert("RGB")
-r=W/ph.width; ph=ph.resize((W,round(ph.height*r)),Image.LANCZOS); y0=int((ph.height-800)*0.12); b.paste(ph.crop((0,y0,W,y0+800)),(0,0))   # 0.12: logo da taça de cima inteiro
+r=W/ph.width; ph=ph.resize((W,round(ph.height*r)),Image.LANCZOS); y0=int((ph.height-800)*0.12)+100; b.paste(ph.crop((0,y0,W,y0+800)),(0,0))   # 0.12: logo da taça de cima inteiro
 g=Image.new("L",(1,H))
-for y in range(H): g.putpixel((0,y),int(255*min(1,max(0,(y-440)/360))**1.3))
+for y in range(H): g.putpixel((0,y),int(255*min(1,max(0,(y-480)/340))**1.3))
 b.paste(Image.new("RGB",(W,H),NAVY),(0,0),g.resize((W,H))); d=ImageDraw.Draw(b)
 runs(d,840,[("Que venha ",F("Bold",86),WHITE),("2027",F("ExtraBold",100),TURQ)])
 d.line([(W/2-40,895),(W/2+40,895)],fill=TURQ,width=3)

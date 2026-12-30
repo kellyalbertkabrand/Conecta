@@ -5,7 +5,7 @@ com a foto das taças do Conecta (confraternização). Padrão do manual: navy,
 turquesa como acento, Sora, logos oficiais em PNG. Sem a palavra "Réveillon".
 
 Ajustes pedidos pela Kelly:
-- Foto enquadrada para o logo da taça de cima aparecer inteiro.
+- Foto subida para mostrar os logos do Conecta nas 4 taças (o de cima inteiro).
 - "Que venha" em Sora Bold branco e "2027" em ExtraBold turquesa.
 - Texto de apoio mais alto e maior (Light 37).
 - Assinatura em 2 linhas e maior (Light 30).
