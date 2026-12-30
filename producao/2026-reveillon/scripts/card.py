@@ -28,8 +28,7 @@ TEXTO=["Obrigado por cada conexão em 2026.","Que o novo ano traga mais desenvol
 
 # Opção 1 · tipográfica: brilho turquesa ao fundo
 b=radial(W,H,W/2,600,760,(0,110,120),0.6); d=ImageDraw.Draw(b)
-logo(b,"conecta-simbolo-branco.png",110,150)
-spaced(d,400,"RÉVEILLON",F("SemiBold",30),TURQ,10)
+logo(b,"conecta-simbolo-branco.png",110,250)
 center(d,560,"Que venha",F("Light",104),WHITE)
 center(d,690,"2027",F("Bold",150),TURQ)
 d.line([(W/2-40,770),(W/2+40,770)],fill=TURQ,width=3)
@@ -44,7 +43,6 @@ r=W/ph.width; ph=ph.resize((W,round(ph.height*r)),Image.LANCZOS); y0=int((ph.hei
 g=Image.new("L",(1,H))
 for y in range(H): g.putpixel((0,y),int(255*min(1,max(0,(y-380)/370))**1.3))
 b.paste(Image.new("RGB",(W,H),NAVY),(0,0),g.resize((W,H))); d=ImageDraw.Draw(b)
-spaced(d,700,"RÉVEILLON",F("SemiBold",30),TURQ,10)
 runs(d,830,[("Que venha ",F("Light",86),WHITE),("2027",F("Bold",100),TURQ)])
 d.line([(W/2-40,885),(W/2+40,885)],fill=TURQ,width=3)
 for i,t in enumerate(TEXTO): center(d,965+i*50,t,F("Light",32),SOFT)

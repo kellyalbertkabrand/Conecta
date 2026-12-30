@@ -1,7 +1,7 @@
 # Card de Réveillon · Conecta 2026/2027
 
 Post de feed (1080x1350) para 31/12, no padrão do manual: navy, turquesa como
-acento, Sora, "2027" em negrito turquesa, tag RÉVEILLON, assinatura e logos
+acento, Sora, "2027" em negrito turquesa, assinatura e logos
 oficiais em PNG.
 
 - `reveillon-opcao-1-tipografica.png`: só tipografia, símbolo no topo e brilho
