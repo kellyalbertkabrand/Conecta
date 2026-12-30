@@ -1,15 +1,21 @@
-# Legenda · Réveillon 2026/2027
+# Legenda · Ano Novo 2026/2027
 
 ```
-Que venha 2027!
-
-Obrigado a cada nucleado e nucleada que fez de 2026 um ano de desenvolvimento, confiança e apoio mútuo. Cada encontro, cada 1:1 e cada história compartilhada fortaleceu o núcleo.
-
-Que o novo ano traga ainda mais conexões que viram negócios e pessoas que crescem juntas.
-
 Feliz Ano Novo!
 
-Conecta | Pessoas que fortalecem pessoas. Negócios que crescem juntos.
+Em 2026, o Conecta foi feito de gente que abriu as portas do próprio negócio, compartilhou o que leu, contou a própria trajetória e comemorou junto cada conquista.
 
-#Conecta #ACIGRA #Gravataí #FelizAnoNovo #2027
+Levamos tudo isso para 2027, com a mesma vontade de crescer lado a lado.
+
+Um brinde a quem faz o núcleo acontecer. E obrigado, @acigra_oficial, por caminhar com a gente.
+
+#Conecta #ACIGRA #Gravataí #FelizAnoNovo
 ```
+
+## Notas
+
+- A legenda complementa o card e não repete o texto dele ("Que venha 2027",
+  o agradecimento e a assinatura já estão na arte).
+- Cada trecho se apoia em algo real de 2026: visitas 1:1 e técnicas, pitch do
+  livro, Pitch de Trajetória e a confraternização com os troféus.
+- "Um brinde" conversa com a foto das taças.
