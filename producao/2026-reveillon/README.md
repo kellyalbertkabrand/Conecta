@@ -15,6 +15,13 @@ Legenda: `legenda.md`.
 
 ## Versão animada
 
+**Para postar (Reels): `card-ano-novo-2027-reels.mp4`**, 1080x1920. Foto mais alta;
+título, texto, assinatura e logo dentro da faixa que o grid do perfil mostra
+(1080x1350, y 285 a 1635). Os ~285 px de baixo ficam livres para a legenda e os
+botões do Reels. Gerar: `python3 scripts/video.py ... card-ano-novo-2027-reels.mp4 reels`.
+
+Versão de feed:
+
 `card-ano-novo-2027.mp4`: 1080x1350, 10 s, 30 fps, sem áudio, em loop contínuo
 (o fim emenda no começo, então os fogos ficam rodando quando o Instagram repete).
 - Texto e foto fixos do começo ao fim, para dar tempo de ler.
